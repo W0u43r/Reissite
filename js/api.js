@@ -11,7 +11,12 @@
 
   async function demoActie(actie, d) {
     demoData ||= await (await fetch('voorbeeld/data.json')).json();
+    demoData.harten ||= {};
     if (actie === 'lees') return structuredClone({ ...demoData, rol: 'gezin' });
+    if (actie === 'hart') {
+      const k = d.verhaalId + (d.foto ? '/' + d.foto : '');
+      return { aantal: demoData.harten[k] = Math.max(0, (demoData.harten[k] || 0) + (d.aan ? 1 : -1)) };
+    }
     if (actie === 'reageer') {
       const r = { id: d.id, verhaalId: d.verhaalId, naam: d.naam, tekst: d.tekst, tijd: new Date().toISOString() };
       demoData.reacties.push(r);

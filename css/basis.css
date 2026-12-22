@@ -135,3 +135,17 @@ button:active, .reis:active, .plaatsen a:active { opacity: .65; }
 .meldingen { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; border: 1.5px solid var(--lijn); border-radius: var(--rond); padding: 14px 18px; margin-bottom: 28px; } .meldingen[hidden] { display: none; }
 .meldingen > div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 16px; } .meldingen details { flex: 1 1 100%; } .meldingen summary { font-weight: 600; cursor: pointer; min-height: 44px; display: flex; align-items: center; } .meldingen summary::after { content: "+"; margin-left: auto; font-size: 24px; font-weight: 400; } .meldingen [open] summary::after { content: "–"; }
 .meldingen ol { padding-left: 22px; margin: 10px 0 4px; } .meldingen li { padding: 3px 0; } .meldstatus { flex: 1 1 100%; font-size: 15px; } .meldstatus:empty { display: none; }
+
+/* Hartjes */
+.hart { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-width: 44px; min-height: 44px; padding: 0 12px; border: 0; border-radius: 99px; background: none; color: inherit; font-weight: 600; font-size: 16px; font-variant-numeric: tabular-nums; cursor: pointer; }
+.hart svg { flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; } .hart span:empty { display: none; }
+.hart[aria-pressed=true] svg { fill: currentColor; }
+.reactiekop { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 10px; } .reacties .reactiekop h3 { margin: 0; } .reactiekop .hart { border: 1.5px solid currentColor; }
+.fotovak { position: relative; }
+.fotovak .hart, #kijker .hart { position: absolute; width: auto; height: auto; background: rgba(0, 0, 0, .55); color: #fff; font-size: 16px; line-height: 1; cursor: pointer; }
+.fotovak .hart { display: inline-flex; right: 10px; bottom: 10px; padding: 0 12px; }
+#kijker .hart { left: 50%; transform: translateX(-50%); bottom: calc(70px + env(safe-area-inset-bottom)); min-width: 46px; min-height: 46px; padding: 0 14px; border-radius: 99px; }
+:is(.fotovak, #kijker) .hart[aria-pressed=true] svg { fill: var(--geel, #ffd60a); stroke: var(--geel, #ffd60a); }
+@media (prefers-reduced-motion: no-preference) { .hart[aria-pressed=true]:active svg { transform: scale(1.25); } .hart svg { transition: transform .15s; } }
+.toost { position: fixed; z-index: 9; left: 50%; top: max(18px, env(safe-area-inset-top)); bottom: auto; transform: translateX(-50%); width: max-content; max-width: 90vw; background: #16181d; color: #fff; border-radius: 10px; padding: 12px 20px; }
+#kijker .toost { position: fixed; inset: max(70px, env(safe-area-inset-top)) auto auto 50%; background: #fff; color: #16181d; padding: 12px 20px; }

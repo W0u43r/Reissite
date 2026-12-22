@@ -103,10 +103,62 @@
   // Op de telefoon: een balk met plaatsen die blijft staan, met de kaart achter een knop
   const plaatsen = (vs, kaart) => vs.length < 2 ? '' : `<nav class="plaatsen" aria-label="Verhalen in deze reis">${kaart ? '<button data-doe="kaart" aria-expanded="false">Kaart</button>' : ''}<div class="strook">${vs.map(v => `<a href="#" data-naar="${esc(v.id)}">${esc(v.plaats || v.titel)}</a>`).join('')}</div></nav>`;
 
+  // Hartjes: elk apparaat heeft een eigen willekeurig kenmerk, zonder naam
+  const lokaalLees = (n, anders) => { try { return JSON.parse(localStorage.getItem(n)) ?? anders; } catch { return anders; } };
+  const mijn = new Set(API.demo ? [] : lokaalLees('reissite-harten', []));
+  const ik = () => { let i = localStorage.getItem('reissite-ik'); if (!i) localStorage.setItem('reissite-ik', i = nieuwId()); return i; };
+  const HART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C5.5 15.6 2.8 12.4 2.8 8.9 2.8 6.2 4.9 4.2 7.4 4.2c1.9 0 3.6 1 4.6 2.8 1-1.8 2.7-2.8 4.6-2.8 2.5 0 4.6 2 4.6 4.7 0 3.5-2.7 6.7-9.2 11.6z"/></svg>';
+  function hartInhoud(k) {
+    const n = data.harten?.[k] || 0, aan = mijn.has(k);
+    return { n, aan, naam: `Hartje voor ${k.includes('/') ? 'deze foto' : 'dit verhaal'}${n ? `, ${n} in totaal` : ''}` };
+  }
+  // Kent de opslag nog geen hartjes, dan blijven ze weg
+  function hart(v, f) {
+    if (!data.harten) return '';
+    const k = v.id + (f ? '/' + f.id : ''), h = hartInhoud(k);
+    return `<button type="button" class="hart" data-hart="${esc(k)}" aria-pressed="${h.aan}" aria-label="${h.naam}">${HART}<span>${h.n || ''}</span></button>`;
+  }
+  function hartTeken(k) {
+    const h = hartInhoud(k);
+    document.querySelectorAll('[data-hart]').forEach(b => {
+      if (b.dataset.hart !== k) return;
+      b.setAttribute('aria-pressed', h.aan); b.setAttribute('aria-label', h.naam); b.querySelector('span').textContent = h.n || '';
+    });
+  }
+  const onderweg = new Set();
+  async function hartTik(k) {
+    const zet = aan => { mijn[aan ? 'add' : 'delete'](k); if (!API.demo) try { localStorage.setItem('reissite-harten', JSON.stringify([...mijn])); } catch { /* vol */ } };
+    const doel = !mijn.has(k);
+    zet(doel); data.harten[k] = Math.max(0, (data.harten[k] || 0) + (doel ? 1 : -1)); hartTeken(k);
+    if (onderweg.has(k)) return; // het lopende verzoek stuurt de laatste stand achteraf
+    onderweg.add(k);
+    const [verhaalId, foto = ''] = k.split('/');
+    let bekend = !doel;
+    try {
+      let a;
+      while (mijn.has(k) !== bekend) { const aan = mijn.has(k); a = await API.roep('hart', { verhaalId, foto, aan, wie: ik() }); bekend = aan; }
+      if (!data) return;
+      if (a) data.harten[k] = a.aantal;
+      API.bewaarKopie(data);
+    } catch (x) {
+      if (mijn.has(k) !== bekend && data?.harten) data.harten[k] = Math.max(0, (data.harten[k] || 0) + (bekend ? 1 : -1));
+      zet(bekend);
+      if (x.code === 'login') { kijker.close(); data = null; return toonLogin(x.message); }
+      toost(x.message);
+    } finally { onderweg.delete(k); if (data) hartTeken(k); }
+  }
+  let toostTijd;
+  function toost(t) {
+    document.querySelector('.toost')?.remove(); clearTimeout(toostTijd);
+    const p = document.createElement('p'); p.className = 'toost'; p.setAttribute('role', 'alert'); p.textContent = t;
+    (kijker.open ? kijker : document.body).append(p); toostTijd = setTimeout(() => p.remove(), 5000);
+  }
+  document.addEventListener('click', e => { const h = e.target.closest('[data-hart]'); if (h) hartTik(h.dataset.hart); });
+
   function reacties(v) {
     const rs = data.reacties.filter(r => r.verhaalId === v.id).sort((a, b) => a.tijd.localeCompare(b.tijd));
     return `<section class="reacties" aria-label="Reacties">
-      <h3>${rs.length ? `${rs.length} ${rs.length === 1 ? 'reactie' : 'reacties'}` : 'Nog geen reacties'}</h3>
+      <div class="reactiekop"><h3>${rs.length ? `${rs.length} ${rs.length === 1 ? 'reactie' : 'reacties'}` : 'Nog geen reacties'}</h3>${hart(v)}</div>
       <ul>${rs.map(r => `<li><strong>${esc(r.naam)}</strong> <time>${esc(datum(r.tijd, { day: 'numeric', month: 'long' }))}</time><p>${esc(r.tekst).replace(/\n/g, '<br>')}</p></li>`).join('')}</ul>
       ${open.has(v.id) ? `<form data-verhaal="${esc(v.id)}"><label>Je naam<input name="naam" maxlength="60" required autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(API.demo ? '' : localStorage.getItem('reissite-naam') || '')}"></label>
         <label>Je reactie<textarea name="tekst" rows="3" maxlength="2000" required></textarea></label><button class="knop">Plaats reactie</button><p class="fout" role="alert"></p></form>`
@@ -115,7 +167,7 @@
 
   function verhaal(v) {
     const [een, ...rest] = v.fotos;
-    const knop = (f, i, klas, breed) => `<figure class="${klas}"><button data-foto="${i}" aria-label="Foto groot bekijken">${img(f, breed)}</button>${f.bijschrift ? `<figcaption>${esc(f.bijschrift)}</figcaption>` : ''}</figure>`;
+    const knop = (f, i, klas, breed) => `<figure class="${klas}"><div class="fotovak"><button data-foto="${i}" aria-label="Foto groot bekijken">${img(f, breed)}</button>${hart(v, f)}</div>${f.bijschrift ? `<figcaption>${esc(f.bijschrift)}</figcaption>` : ''}</figure>`;
     return `<article class="verhaal${een ? '' : ' zonder-foto'}" id="v-${esc(v.id)}" data-id="${esc(v.id)}">
       <div class="kop"><span class="dag" aria-hidden="true"><b>${esc(datum(v.datum, { day: 'numeric' }))}</b>${esc(datum(v.datum, { month: 'long' }))}</span><p class="waar">${v.plaats ? `<span class="plaats">${esc(v.plaats)}</span>` : ''}<time datetime="${esc(v.datum)}">${esc(datum(v.datum, { weekday: 'long', day: 'numeric', month: 'long' }))}</time></p><h2>${esc(v.titel)}</h2>${v.status === 'concept' ? '<p class="concept">Concept, alleen jij ziet dit</p>' : ''}</div>
       ${een ? knop(een, 0, 'hoofdfoto', 1600).replace('<figure', `<figure data-plaats="${esc(v.plaats)}"`) : ''}
@@ -167,7 +219,7 @@
     const n = e.target.closest('[data-naar]');
     if (n) { e.preventDefault(); document.getElementById('v-' + n.dataset.naar)?.scrollIntoView({ behavior: rustig() ? 'auto' : 'smooth' }); return; }
     const f = e.target.closest('[data-foto]');
-    if (f) { kijk(data.verhalen.find(v => v.id === f.closest('.verhaal').dataset.id).fotos, +f.dataset.foto); return; }
+    if (f) { kijkBij = data.verhalen.find(v => v.id === f.closest('.verhaal').dataset.id); kijk(kijkBij.fotos, +f.dataset.foto); return; }
     const k = e.target.closest('[data-doe]');
     if (!k) return;
     if (k.dataset.doe === 'uitloggen') { k.disabled = true; await MELDING.uit().catch(() => {}); API.uitloggen(); data = null; toonLogin(); }
@@ -200,16 +252,18 @@
 
   // Foto's groot bekijken
   const kijker = document.getElementById('kijker');
-  let reeks = [], nu = 0;
+  let reeks = [], nu = 0, kijkBij = null;
   function kijk(fotos, i) {
     reeks = fotos; nu = (i + fotos.length) % fotos.length;
     const p = kijker.querySelector('img'), f = fotos[nu];
     p.dataset.reserve = API.fotoReserve(f.id, 2000); p.src = API.fotoUrl(f.id, 2000); p.alt = f.bijschrift || '';
     kijker.querySelector('p').textContent = f.bijschrift || '';
+    kijker.querySelector('.hart')?.remove(); kijker.insertAdjacentHTML('beforeend', hart(kijkBij, f));
     kijker.classList.toggle('alleen', fotos.length < 2);
     if (!kijker.open) kijker.showModal();
   }
   kijker.addEventListener('click', e => {
+    if (e.target.closest('.hart, .toost')) return;
     if (e.target.closest('.vorige')) kijk(reeks, nu - 1);
     else if (e.target.closest('.volgende')) kijk(reeks, nu + 1);
     else if (e.target.tagName !== 'IMG') kijker.close();
