@@ -81,18 +81,26 @@
       const [a, b] = [pt[i - 1], pt[i]], dx = b[0] - a[0], dy = b[1] - a[1], s = i % 2 ? .16 : -.16;
       d += ` Q${((a[0] + b[0]) / 2 - dy * s).toFixed(1)},${((a[1] + b[1]) / 2 + dx * s).toFixed(1)} ${b.map(n => n.toFixed(1))}`;
     }
-    // Namen verdelen: links of rechts van de stip, en uit elkaar als ze botsen
-    const gezet = [], gezien = new Set();
+    // Namen naast de stip zetten, op de plek waar ze het minst op de lijn, een andere stip of een andere naam staan
+    const lijn = [], gezet = [], gezien = new Set();
+    for (let i = 1; i < pt.length; i++) {
+      const [a, b] = [pt[i - 1], pt[i]], dx = b[0] - a[0], dy = b[1] - a[1], s = i % 2 ? .16 : -.16, c = [(a[0] + b[0]) / 2 - dy * s, (a[1] + b[1]) / 2 + dx * s];
+      for (let t = 0; t <= 1; t += .02) lijn.push([0, 1].map(n => (1 - t) ** 2 * a[n] + 2 * t * (1 - t) * c[n] + t * t * b[n]));
+    }
     const namen = p.map((v, i) => {
-      const sl = v.plaats + pt[i].map(Math.round);
+      const [x, y] = pt[i], sl = v.plaats + pt[i].map(Math.round);
       if (!v.plaats || gezien.has(sl)) return '';
       gezien.add(sl);
-      const br = v.plaats.length * 8 + 14;
-      const rechts = pt[i][0] + br < W - 2 && (pt[i][0] >= W / 2 || pt[i][0] - br < 2);
-      let y = pt[i][1] + 5;
-      while (gezet.some(g => g.r === rechts && Math.abs(g.y - y) < 17)) y += 17;
-      gezet.push({ r: rechts, y });
-      return `<text x="${(pt[i][0] + (rechts ? 13 : -13)).toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${rechts ? 'start' : 'end'}">${esc(v.plaats)}</text>`;
+      const br = v.plaats.length * 7.6 + 4, kant = x >= W / 2 ? 1 : -1;
+      const beste = [[kant * 13, 5], [-kant * 13, 5], [kant * 10, -10], [-kant * 10, -10], [kant * 10, 20], [-kant * 10, 20], [0, -15], [0, 26]].map(([dx, dy], n) => {
+        const l = dx > 0 ? x + dx : dx < 0 ? x + dx - br : x - br / 2, vak = [l, y + dy - 13, l + br, y + dy + 5];
+        const in_ = (q, m) => q[0] > vak[0] - m && q[0] < vak[2] + m && q[1] > vak[1] - m && q[1] < vak[3] + m;
+        const prijs = n * .6 + lijn.filter(q => in_(q, 1)).length * 2 + pt.filter((q, k) => k !== i && Math.hypot(q[0] - x, q[1] - y) > 3 && in_(q, 7)).length * 30
+          + gezet.filter(g => g[0] < vak[2] && g[2] > vak[0] && g[1] < vak[3] && g[3] > vak[1]).length * 80 + (Math.max(0, -vak[0]) + Math.max(0, vak[2] - W)) * 3;
+        return { dx, dy, vak, prijs };
+      }).sort((a, b) => a.prijs - b.prijs)[0];
+      gezet.push(beste.vak);
+      return `<text x="${(x + beste.dx).toFixed(1)}" y="${(y + beste.dy).toFixed(1)}" text-anchor="${beste.dx > 0 ? 'start' : beste.dx < 0 ? 'end' : 'middle'}">${esc(v.plaats)}</text>`;
     });
     return `<aside class="route" aria-label="Route"><svg viewBox="0 0 ${W} ${H}">
       <path class="weg" d="${d}"/><path class="streep" d="${d}"/>
@@ -306,8 +314,38 @@
     }
   }
 
-  // Tik op een melding terwijl de site al open is: verhalen verversen en naar de reis
-  navigator.serviceWorker?.addEventListener('message', async e => { if (!e.data?.naar || !API.ingelogd()) return; await laad(); location.href = e.data.naar; });
+  // Verversen: nieuwste verhalen, reacties en hartjes. Stil = zonder foutmelding, bij terugkomen in de app.
+  let laatst = Date.now(), haalt = null;
+  function ververs(stil) {
+    return haalt ||= (async () => {
+      try {
+        const vers = await API.roep('lees');
+        if (!data) return;
+        const anders = JSON.stringify(vers) !== JSON.stringify(data);
+        API.bewaarKopie(vers); data = vers; laatst = Date.now();
+        if (anders && !app.querySelector('form')) { const y = scrollY; teken(); scrollTo(0, y); }
+      } catch (x) {
+        if (x.code === 'login') { data = null; kijker.close(); toonLogin(x.message); } else if (!stil) toost(x.message);
+      }
+    })().finally(() => { haalt = null; });
+  }
+  // Omlaag trekken haalt ook een nieuwe versie van de site zelf op
+  TREK(async () => {
+    await ververs();
+    const reg = await navigator.serviceWorker?.getRegistration().catch(() => null);
+    if (!reg || !data || app.querySelector('form')) return;
+    navigator.serviceWorker.addEventListener('controllerchange', () => { if (!app.querySelector('form')) location.reload(); }, { once: true });
+    reg.update().catch(() => {});
+  }, () => !!data);
+  // Een app die nog openstond, toont anders de oude verhalen
+  document.addEventListener('visibilitychange', () => { if (!document.hidden && data && !API.demo && Date.now() - laatst > 10000) ververs(true); });
+
+  // Er komt een melding binnen (vers), of er is op getikt (naar) terwijl de site al open is
+  navigator.serviceWorker?.addEventListener('message', async e => {
+    if (!data || !(e.data?.naar || e.data?.vers)) return;
+    await haalt; await ververs(true);
+    if (e.data.naar && data) location.href = e.data.naar;
+  });
   addEventListener('hashchange', () => { teken(); scrollTo(0, 0); });
   if ('serviceWorker' in navigator && !API.demo) navigator.serviceWorker.register('sw.js').catch(() => {});
   API.ingelogd() ? laad() : toonLogin();

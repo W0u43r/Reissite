@@ -54,3 +54,5 @@ form.vak .kleurkeuze label { position: relative; display: flex; align-items: cen
 form.vak .kleurkeuze label:has(:checked) { border-color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--ink); font-weight: 600; } .kleurkeuze label:has(:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
 
 form.vak .vink { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; } .vink input { flex: none; width: 24px; height: 24px; margin: 1px 0 0; accent-color: var(--accent); } .vink small { display: block; }
+
+#plekhulp .kaal { font-size: inherit; min-height: 0; padding: 4px 0; color: var(--ink); }

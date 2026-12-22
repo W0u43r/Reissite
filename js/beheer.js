@@ -101,18 +101,51 @@
       <label>Verhaal<textarea name="tekst" rows="10" maxlength="40000">${esc(werk.tekst)}</textarea><small>Een lege regel begint een nieuwe alinea.</small></label>
       <div class="veld">Foto's<div class="kiesfoto"><input type="file" accept="image/*" multiple aria-label="Foto's kiezen"><span class="muis">Kies foto's of sleep ze hierheen</span><span class="vinger">Kies foto's</span></div><small>De eerste foto komt groot bovenaan. Foto's worden verkleind en de locatie die erin zit, wordt verwijderd.</small><div class="fotolijst"></div></div>
       <div class="twee"><label>Plaats<input name="plaats" maxlength="80" autocapitalize="words" value="${esc(werk.plaats)}"></label>
-      <div class="veld"><label for="plek">Punt op de route</label><div class="plek"><input id="plek" name="plek" autocomplete="off" autocorrect="off" placeholder="62.101, 7.206" value="${werk.lat == null ? '' : esc(`${werk.lat}, ${werk.lon}`)}"><button type="button" class="knop licht" data-doe="hier">Ik ben hier</button></div><small>Mag leeg blijven. Je kunt ook coördinaten uit Google Maps plakken.</small></div></div>
+      <div class="veld"><label for="plek">Punt op de route</label><div class="plek"><input id="plek" name="plek" autocomplete="off" autocorrect="off" placeholder="62.101, 7.206" value="${werk.lat == null ? '' : esc(`${werk.lat}, ${werk.lon}`)}"><button type="button" class="knop licht" data-doe="hier">Ik ben hier</button></div><small id="plekhulp" role="status"></small></div></div>
       <label>Zichtbaar vanaf<input type="date" name="zichtbaarVanaf" value="${esc(werk.zichtbaarVanaf || '')}"><small>Leeg betekent meteen. Kies een latere dag als je niet wilt laten weten waar je nu bent.</small></label>
       ${data.meldSleutel ? `<label class="vink"><input type="checkbox" name="melden"${werk.melden ?? (werk.melding !== 'verstuurd' && !(openbaar && !werk.melding)) ? ' checked' : ''}><span>Stuur een melding naar je lezers<small>${werk.melding === 'verstuurd' ? 'Voor dit verhaal is al een melding verstuurd.' : 'Alleen bij publiceren. Bij een latere dag gaat de melding die ochtend uit.'}</small></span></label>` : ''}
       ${bestaand || eigen ? `<div><button type="button" class="weg" data-doe="weg-verhaal">${bestaand ? 'Verwijder verhaal' : 'Gooi concept weg'}</button>${bestaand && eigen ? ' <button type="button" class="weg" data-doe="herstel">Vergeet mijn wijzigingen</button>' : ''}</div>` : ''}</form>
       <div class="onder"><div><p role="status">${eigen ? 'Niet verstuurde wijzigingen teruggevonden op dit apparaat.' : ''}</p><button class="knop licht" data-doe="concept">${openbaar ? 'Maak concept' : 'Bewaar concept'}</button><button class="knop" data-doe="publiceer">${openbaar ? 'Werk bij' : 'Publiceer'}</button></div></div>`);
-    tekenFotos();
+    tekenFotos(); plekHulp();
     const f = app.querySelector('form'), kies = f.querySelector('.kiesfoto');
     f.onsubmit = e => e.preventDefault();
+    const plaatsWas = bestaand?.plaats || '';
+    f.plaats.onchange = () => { if (f.plaats.value.trim() !== plaatsWas || werk.plekVan) zoekPlek(); };
+    f.plek.onchange = () => plekHulp();
     f.addEventListener('input', e => { if (e.target.dataset.bij) werk.fotos[+e.target.dataset.bij].bijschrift = e.target.value; else if (e.target.type === 'file') return; bewaarStraks(); });
     f.querySelector('[type=file]').onchange = e => { const b = [...e.target.files]; e.target.value = ''; voegToe(b); };
     kies.ondragover = e => { e.preventDefault(); kies.classList.add('boven'); }; kies.ondragleave = () => kies.classList.remove('boven');
     kies.ondrop = e => { e.preventDefault(); kies.classList.remove('boven'); voegToe([...e.dataTransfer.files].filter(b => b.type.startsWith('image/') || /\.hei[cf]$/i.test(b.name))); };
+  }
+
+  // ---- Punt op de route zoeken bij de plaatsnaam
+  let zoekt = null;
+  function plekHulp(t) {
+    const h = document.getElementById('plekhulp'), f = app.querySelector('form'); if (!h) return;
+    const naam = f.plaats.value.trim();
+    h.textContent = t || (f.plek.value.trim() ? 'Dit punt staat op de kaart. Aanpassen mag.' : 'Vul een plaats in, dan zoekt de site het punt op. Leeg laten mag ook.');
+    if (naam && !zoekt && f.plek.value !== werk.plekAuto && werk.plekVan !== naam) h.insertAdjacentHTML('beforeend', ` <button type="button" class="kaal" data-doe="zoekplek">Zoek ${esc(naam)} op</button>`);
+  }
+  function zoekPlek(altijd) {
+    const v = werk, f = app.querySelector('form'), naam = f.plaats.value.trim(), eigen = f.plek.value.trim() && f.plek.value !== v.plekAuto;
+    if (!naam) { if (f.plek.value && !eigen) { f.plek.value = ''; v.plekVan = v.plekAuto = ''; bewaarHier(); } return plekHulp(); }
+    // Een punt dat je zelf hebt gekozen, blijft staan
+    if (!altijd && eigen) return plekHulp(`Dit punt hoort misschien nog bij een andere plaats.`);
+    if (!altijd && v.plekVan === naam) return;
+    if (!eigen || altijd) f.plek.value = '';
+    const beurt = zoekt = (async () => {
+      let t;
+      try {
+        const a = await API.roep('zoekPlek', { plaats: naam, reisId: f.reisId.value });
+        if (zoekt !== beurt || werk !== v || f.plaats.value.trim() !== naam) return;
+        if (f.plek.value.trim()) t = ''; // intussen zelf ingevuld
+        else if (a.lat == null) { v.plekVan = naam; t = `${naam} is niet gevonden. Probeer het met het land erbij, of vul het punt zelf in.`; }
+        else { v.plekVan = naam; v.plekAuto = f.plek.value = `${a.lat}, ${a.lon}`; t = `Gevonden: ${a.naam}. Klopt het niet, pas het punt dan aan.`; }
+      } catch { t = 'Opzoeken lukt nu niet. Publiceren kan wel; dan komt deze plaats nog niet op de kaart.'; }
+      if (zoekt === beurt) zoekt = null;
+      if (werk === v && f.isConnected) { plekHulp(t); if (!bezig) await bewaarHier(); }
+    })();
+    plekHulp(`${naam} opzoeken…`);
   }
 
   function tekenFotos() {
@@ -170,6 +203,11 @@
 
   async function verstuur(nieuweStatus) {
     if (bezig) return;
+    if (zoekt) { // meteen na het intikken van de plaats op Publiceer getikt
+      const v = werk; bezig = true; status('Plaats opzoeken…');
+      await Promise.race([zoekt, new Promise(r => setTimeout(r, 8000))]);
+      bezig = false; zoekt = null; if (werk !== v || !v) return;
+    }
     const plekGoed = leesFormulier();
     if (!werk.titel.trim()) { status('Geef het verhaal een titel.', true); app.querySelector('[name=titel]').focus(); return; }
     if (!werk.datum) { status('Vul de datum in.', true); app.querySelector('[name=datum]').focus(); return; }
@@ -191,9 +229,9 @@
       await lokaal.weg(v.id).catch(() => {});
       let gemeld = '';
       if (a.verhaal.melding === 'wacht' && !(a.verhaal.zichtbaarVanaf > vandaag())) {
-        status('Melding versturen…');
-        // Het verhaal staat er al; lukt dit niet, dan gaat de melding de volgende ochtend alsnog uit
-        try { const { aantal } = await API.roep('meld'); a.verhaal.melding = 'verstuurd'; gemeld = aantal ? `, ${aantal} ${aantal === 1 ? 'melding' : 'meldingen'} verstuurd` : ', nog niemand krijgt meldingen'; } catch { gemeld = ', melding volgt later'; }
+        // De opslag wacht een halve minuut en verstuurt dan, ook als je deze pagina sluit. Lukt dit niet, dan gaat de melding de volgende ochtend uit.
+        a.verhaal.melding = 'verstuurd'; gemeld = ', de melding volgt over een halve minuut';
+        API.roep('meld', { wacht: true }).then(({ aantal }) => meld(aantal ? `${aantal} ${aantal === 1 ? 'melding' : 'meldingen'} verstuurd` : 'Nog niemand krijgt meldingen')).catch(() => meld('De melding volgt later.'));
       }
       vervang('verhalen', a.verhaal); werk = null;
       meld(nieuweStatus === 'concept' ? 'Concept bewaard' : a.verhaal.zichtbaarVanaf > vandaag() ? `Klaar, zichtbaar vanaf ${datum(a.verhaal.zichtbaarVanaf)}` : 'Gepubliceerd' + gemeld);
@@ -212,10 +250,11 @@
     if (doe === 'publiceer') verstuur('openbaar');
     if (doe === 'links' || doe === 'rechts') { const j = i + (doe === 'links' ? -1 : 1); [werk.fotos[i], werk.fotos[j]] = [werk.fotos[j], werk.fotos[i]]; tekenFotos(); bewaarStraks(); }
     if (doe === 'weg-foto') { werk.fotos.splice(i, 1); tekenFotos(); bewaarStraks(); }
+    if (doe === 'zoekplek') zoekPlek(true);
     if (doe === 'hier') {
       if (!navigator.geolocation) return status('Dit apparaat geeft geen locatie door.', true);
       k.disabled = true; status('Locatie zoeken…');
-      navigator.geolocation.getCurrentPosition(p => { k.disabled = false; const v = document.getElementById('plek'); if (v) { v.value = `${p.coords.latitude.toFixed(3)}, ${p.coords.longitude.toFixed(3)}`; bewaarHier(); } }, () => { k.disabled = false; status('Je locatie is niet gevonden. Geef toestemming of vul het punt zelf in.', true); }, { timeout: 15000, maximumAge: 300000 });
+      navigator.geolocation.getCurrentPosition(p => { k.disabled = false; const v = document.getElementById('plek'); if (v) { v.value = `${p.coords.latitude.toFixed(3)}, ${p.coords.longitude.toFixed(3)}`; plekHulp(); bewaarHier(); } }, () => { k.disabled = false; status('Je locatie is niet gevonden. Geef toestemming of vul het punt zelf in.', true); }, { timeout: 15000, maximumAge: 300000 });
     }
     if (doe === 'herstel') { if (!confirm('Je niet verstuurde wijzigingen weggooien?')) return; clearTimeout(timer); const id = werk.id; await lokaal.weg(id); toonVerhaal(id); }
     if (doe === 'weg-verhaal') {
@@ -243,6 +282,8 @@
     if (deel === 'reacties') return toonReacties();
     toonVerhalen();
   }
+  // Verversen kan op de lijsten, niet terwijl je schrijft
+  TREK(laad, () => !!data && !werk && !app.querySelector('form'));
   addEventListener('hashchange', ga);
   document.addEventListener('visibilitychange', () => { if (document.hidden && timer) bewaarHier(); });
   addEventListener('beforeunload', e => { if (bezig) e.preventDefault(); });
