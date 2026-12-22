@@ -20,7 +20,7 @@ button { cursor: pointer; }
 .knop { border: 0; background: var(--accent); color: var(--op-accent); border-radius: var(--rond); padding: 11px 18px; font-weight: 600; min-height: 44px; }
 .knop.licht { background: transparent; color: var(--ink); border: 1.5px solid currentColor; }
 .knop:disabled { opacity: .6; }
-.fout { color: #b3261e; font-size: 15px; } .fout:empty { display: none; }
+.fout { color: var(--rood, #b3261e); font-size: 15px; } .fout:empty { display: none; }
 .niets { color: var(--zacht); padding: 20px 0; }
 .laden { padding: 20vh 20px; text-align: center; } .laden .knop { margin-top: 16px; }
 
@@ -28,7 +28,7 @@ button { cursor: pointer; }
 .login form { width: min(380px, 100%); display: grid; gap: 12px; }
 .login h1 { font-size: 38px; }
 .login label { font-weight: 600; margin-top: 10px; }
-input, textarea { width: 100%; background: #fff; color: #16181d; border: 1.5px solid #a4aab4; border-radius: var(--rond); padding: 10px 12px; font-size: 17px; }
+input, textarea { width: 100%; background: var(--invoer, #fff); color: var(--invoertekst, #16181d); border: 1.5px solid var(--rand, #a4aab4); border-radius: var(--rond); padding: 10px 12px; font-size: 17px; }
 
 .reizen { max-width: 1200px; margin: 0 auto; padding: 24px 20px 80px; }
 .reizen h1 { font-size: clamp(36px, 6vw, 64px); margin-bottom: 28px; }

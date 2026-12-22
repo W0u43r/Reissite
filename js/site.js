@@ -24,9 +24,13 @@
   // Elke reis heeft een eigen kleur. Op de keuzepagina gaat ?kleur= voor.
   const kleurVan = r => [API.demo && vraag.get('kleur'), r?.kleur, SITE.kleur].filter(n => n && Object.hasOwn(SITE.kleuren, n)).map(n => SITE.kleuren[n])[0] || '#ffd60a';
   const themaKleur = document.querySelector('[name=theme-color]');
+  const donker = matchMedia('(prefers-color-scheme: dark)');
+  let kleurNu;
+  donker.addEventListener('change', () => kleurPagina(kleurNu));
   function kleurPagina(r) {
+    kleurNu = r;
     document.documentElement.style.setProperty('--kleur', kleurVan(r));
-    if (SITE_THEMA === 'strak-vlak') themaKleur.content = r ? kleurVan(r) : '#ffffff';
+    if (SITE_THEMA === 'strak-vlak') themaKleur.content = r ? kleurVan(r) : donker.matches ? '#16181c' : '#ffffff';
   }
   const alineas = t => esc(t).split(/\n\s*\n/).map(a => `<p>${a.trim().replace(/\n/g, '<br>')}</p>`).join('');
 

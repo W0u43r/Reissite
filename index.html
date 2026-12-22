@@ -26,12 +26,15 @@
     // Balk van de iPhone in de kleur van het ontwerp, en Safari mag de kleuren niet zelf donker maken
     document.querySelector('[name=theme-color]').content = { wegwijzer: '#35393b', 'wegwijzer-nacht': '#26292b', 'wegwijzer-snelweg': '#35393b', 'wegwijzer-handwijzer': '#d9e6cf', 'wegwijzer-toerist': '#6d3a1c', plakboek: '#35363b', panorama: '#0c3a40', ansichtkaart: '#8ccbd4' }[thema] || '#ffffff';
     if (thema === 'plakboek' || thema === 'wegwijzer-nacht' || thema === 'panorama') document.querySelector('[name=color-scheme]').content = 'dark';
+    // Kleurvlak heeft ook een donkere stand en volgt het toestel (css/donker.css)
+    if (thema === 'strak-vlak') document.querySelector('[name=color-scheme]').content = 'light dark';
     if (T[thema]) document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${T[thema]}&display=swap">`);
   </script>
   <link rel="stylesheet" href="css/basis.css">
   <link rel="stylesheet" href="css/themas.css">
   <link rel="stylesheet" href="css/wegwijzers.css">
   <link rel="stylesheet" href="css/strakgeel.css">
+  <link rel="stylesheet" href="css/donker.css">
 </head>
 <body>
   <div id="app"></div>

@@ -1,7 +1,7 @@
 /* Varianten op Strak: wit, zwart en één kleur (standaard geel). De kleur is altijd een vlak met zwarte tekst erop, nooit tekst op wit. */
 [data-thema=strak][data-bord] { --geel: var(--kleur, #ffd60a); /* gekozen kleur, zie index.html */ --accent: #16181d; --op-accent: #fff; --lijn: #e4e4e0; }
 [data-thema=strak][data-bord] .knop:not(.licht) { background: var(--geel); color: #16181d; }
-[data-thema=strak][data-bord] .route .weg { stroke: #16181d; stroke-width: 2.5; } [data-thema=strak][data-bord] .route .stip { stroke-width: 2.5; } [data-thema=strak][data-bord] .route .hier .stip { fill: var(--geel); stroke: #16181d; r: 10px; }
+[data-thema=strak][data-bord] .route .weg { stroke: var(--ink); stroke-width: 2.5; } [data-thema=strak][data-bord] .route .stip { stroke-width: 2.5; } [data-thema=strak][data-bord] .route .hier .stip { fill: var(--geel); stroke: var(--ink); r: 10px; }
 [data-thema=strak][data-bord] .strook .hier { box-shadow: inset 0 -5px var(--geel); }
 
 /* S1. GEEL VLAK: een groot geel vlak met de titel, de foto schuift eroverheen. Reacties sluiten af in geel. */
@@ -20,6 +20,10 @@
 [data-bord=vlak] .reistekst { color: #16181d; padding: 18px 20px 20px; } [data-bord=vlak] .reistekst strong { font-weight: 800; font-size: 32px; line-height: 1.05; letter-spacing: -.03em; margin-bottom: 8px; }
 [data-bord=vlak] .reacties { background: var(--geel); border: 0; padding: 22px 24px 24px; } [data-bord=vlak] .reacties time { color: #16181d; } [data-bord=vlak][data-thema] .reacties .knop { background: #16181d; color: #fff; }
 @media (max-width: 600px) { [data-bord=vlak][data-thema] .omslag { padding: 0 0 0 20px; gap: 24px; background: linear-gradient(var(--geel) calc(100% - 90px), var(--bg) 0); } [data-bord=vlak][data-thema] .omslagtekst { padding: 14px 20px 0 0; } [data-bord=vlak][data-thema] .omslag > img { height: 38svh; } [data-bord=vlak] .reacties { margin-inline: -20px; padding-inline: 20px; } }
+/* Reis zonder foto: de titel staat op een vol kleurvlak */
+[data-bord=vlak][data-thema] .omslag.leeg { background: var(--geel); padding-bottom: 28px; }
+/* Smal scherm: uitloggen kan op de startpagina, zo past de bovenbalk op één regel */
+@media (max-width: 480px) { [data-bord=vlak] .balk:has(+ .reispagina) [data-doe=uitloggen] { display: none; } }
 
 /* S2. MARKEERSTIFT: bijna alles wit, geel alleen als streep door de titels. */
 [data-bord=stift] :is(h1, .verhaal h2, .reistekst strong) { display: inline; background: linear-gradient(transparent 58%, var(--geel) 58% 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .12em; margin-left: -.12em; }
