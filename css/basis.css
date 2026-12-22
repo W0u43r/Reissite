@@ -1,0 +1,132 @@
+/* Indeling die alle ontwerpen delen. Kleuren en letters staan in themas.css */
+:root { --bg: #fff; --ink: #16181d; --zacht: #5d636d; --lijn: #e3e5e9; --vlak: #f4f5f7; --accent: #2457e6; --op-accent: #fff; --rond: 10px;
+  --letter: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; --kopletter: var(--letter); }
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; background: var(--bg); }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 17px/1.6 var(--letter); overflow-x: hidden; overflow-x: clip; }
+h1, h2, h3, p, ul, figure { margin: 0; padding: 0; }
+h1, h2 { font-family: var(--kopletter); line-height: 1.12; text-wrap: balance; overflow-wrap: anywhere; }
+a { color: inherit; }
+img { display: block; max-width: 100%; height: auto; }
+button, input, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+
+.balk { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding: 14px max(20px, env(safe-area-inset-left)); max-width: 1200px; margin: 0 auto; }
+.merk { font-family: var(--kopletter); font-weight: 700; font-size: 19px; text-decoration: none; white-space: nowrap; }
+.balk nav { display: flex; gap: 18px; align-items: center; font-size: 15px; }
+.balk nav a { text-underline-offset: 4px; }
+.kaal { background: none; border: 0; padding: 4px 0; text-decoration: underline; text-underline-offset: 4px; }
+.knop { border: 0; background: var(--accent); color: var(--op-accent); border-radius: var(--rond); padding: 11px 18px; font-weight: 600; min-height: 44px; }
+.knop.licht { background: transparent; color: var(--ink); border: 1.5px solid currentColor; }
+.knop:disabled { opacity: .6; }
+.fout { color: #b3261e; font-size: 15px; } .fout:empty { display: none; }
+.niets { color: var(--zacht); padding: 20px 0; }
+.laden { padding: 20vh 20px; text-align: center; } .laden .knop { margin-top: 16px; }
+
+.login { min-height: 90vh; display: grid; place-items: center; padding: 20px; }
+.login form { width: min(380px, 100%); display: grid; gap: 12px; }
+.login h1 { font-size: 38px; }
+.login label { font-weight: 600; margin-top: 10px; }
+input, textarea { width: 100%; background: #fff; color: #16181d; border: 1.5px solid #a4aab4; border-radius: var(--rond); padding: 10px 12px; font-size: 17px; }
+
+.reizen { max-width: 1200px; margin: 0 auto; padding: 24px 20px 80px; }
+.reizen h1 { font-size: clamp(36px, 6vw, 64px); margin-bottom: 28px; }
+.reislijst { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 36px 28px; }
+.reis { text-decoration: none; display: block; }
+.reisfoto { width: 100%; aspect-ratio: 3/2; object-fit: cover; border-radius: var(--rond); background: var(--vlak); display: block; }
+.reistekst { display: grid; padding-top: 12px; color: var(--zacht); font-size: 16px; }
+.reistekst strong { font: 700 25px/1.2 var(--kopletter); color: var(--ink); }
+@media (hover: hover) { .reis:hover strong { text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 2px; } }
+
+.reispagina { padding-bottom: 90px; }
+.omslag { position: relative; max-width: 1200px; margin: 0 auto; }
+.omslag > img { width: 100%; height: min(56vh, 520px); object-fit: cover; }
+.intro { max-width: 1200px; margin: 0 auto; padding: 24px 20px 0; font-size: 20px; line-height: 1.5; } .intro p { max-width: 42em; }
+.inhoud { max-width: 1200px; margin: 0 auto; padding: 44px 20px 0; display: grid; grid-template-columns: 320px minmax(0, 720px); justify-content: space-between; gap: 40px 64px; }
+.inhoud.zonder-route { grid-template-columns: minmax(0, 720px); justify-content: center; }
+.route { position: sticky; top: 24px; align-self: start; }
+.route svg { width: 100%; height: auto; display: block; overflow: visible; }
+.route path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.route .weg { stroke: var(--lijn); stroke-width: 6; } .route .streep { stroke: none; }
+.route .raak { fill: transparent; } .route .stip { fill: var(--bg); stroke: var(--ink); stroke-width: 3; }
+.route text { font: 500 14px var(--letter); fill: var(--ink); }
+@media (hover: hover) { .route a:hover text { text-decoration: underline; } }
+.route .hier .stip { fill: var(--accent); stroke: var(--accent); r: 8px; } .route .hier text { font-weight: 700; }
+
+.volgorde { display: flex; gap: 6px; margin-bottom: 30px; }
+.volgorde button { background: transparent; border: 1.5px solid var(--lijn); border-radius: 99px; padding: 7px 15px; font-size: 15px; }
+.volgorde [aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.verhaal { scroll-margin-top: 20px; margin-bottom: 84px; }
+.verhaal h2 { font-size: clamp(28px, 4vw, 38px); }
+.waar { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; color: var(--zacht); font-size: 16px; margin-bottom: 6px; }
+.plaats { font-weight: 700; color: var(--accent); }
+.concept { display: inline-block; background: #ffe9a8; color: #4b3a00; padding: 2px 10px; border-radius: 6px; font-size: 14px; margin-top: 8px; }
+figure button { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+figure img { width: 100%; }
+figcaption { font-size: 15px; color: var(--zacht); padding-top: 7px; line-height: 1.4; }
+.hoofdfoto { margin: 20px 0; } .hoofdfoto img { max-height: 80vh; object-fit: cover; }
+.tekst p + p { margin-top: 1em; } .zonder-foto .tekst { margin-top: 16px; }
+.tekst { overflow-wrap: anywhere; }
+.fotos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 24px; }
+.fotos img { aspect-ratio: 4/3; object-fit: cover; }
+.fotos.aantal-1 { grid-template-columns: 1fr; } .fotos.aantal-1 img { aspect-ratio: auto; }
+.fotos.aantal-3 .foto:first-child { grid-column: 1/-1; }
+.poststempel { display: none; }
+.reacties { margin-top: 28px; padding-top: 18px; border-top: 1px solid var(--lijn); }
+.reacties h3 { font-size: 17px; margin-bottom: 10px; }
+.reacties ul { list-style: none; } .reacties li { margin-bottom: 14px; overflow-wrap: anywhere; }
+.reacties time { color: var(--zacht); font-size: 14px; margin-left: 6px; }
+.reacties form { display: grid; gap: 12px; margin-top: 16px; } .reacties label { font-weight: 600; font-size: 15px; display: grid; gap: 4px; } .reacties form .knop { justify-self: start; }
+
+#kijker { border: 0; padding: 0; margin: 0; width: 100vw; height: 100dvh; max-width: none; max-height: none; background: #000; color: #fff; }
+#kijker[open] { display: grid; place-items: center; }
+#kijker img { max-width: 100vw; max-height: 100dvh; object-fit: contain; }
+#kijker p { position: absolute; bottom: 0; left: 0; right: 0; padding: 14px 70px 20px; text-align: center; background: linear-gradient(transparent, rgba(0,0,0,.75)); } #kijker p:empty { display: none; }
+#kijker button { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: rgba(0,0,0,.55); color: #fff; font-size: 30px; line-height: 1; }
+#kijker :focus-visible { outline-color: #fff; }
+.dicht { top: 14px; right: 14px; } .vorige { left: 14px; top: calc(50% - 24px); } .volgende { right: 14px; top: calc(50% - 24px); } .alleen .vorige, .alleen .volgende { display: none; }
+
+@media (max-width: 900px) {
+  .inhoud, .inhoud.zonder-route { grid-template-columns: minmax(0, 1fr); padding-top: 28px; }
+  .route { position: static; max-width: 380px; width: 100%; margin: 0 auto; }
+  .omslag > img { height: 46vh; } .intro { font-size: 18px; }
+}
+@media (max-width: 480px) { .fotos { gap: 8px; } .balk nav { gap: 13px; } .verhaal { margin-bottom: 64px; } }
+
+/* ---- iPhone en andere telefoons ---- */
+.plaatsen { display: none; }
+.stil { overflow: hidden; }
+button, a, input, textarea, select { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:active, .reis:active, .plaatsen a:active { opacity: .65; }
+.balk { padding-top: max(14px, env(safe-area-inset-top)); padding-right: max(20px, env(safe-area-inset-right)); }
+#kijker p { padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+.dicht { top: max(14px, env(safe-area-inset-top)); }
+.reispagina { padding-bottom: calc(60px + env(safe-area-inset-bottom)); }
+@media (max-width: 900px) {
+  .plaatsen { display: flex; align-items: center; gap: 6px; position: sticky; top: 0; z-index: 4; margin-top: 22px; padding: 6px 0 6px 14px; background: var(--bg); border-bottom: 1px solid var(--lijn); }
+  .plaatsen button { flex: none; min-height: 44px; padding: 0 15px; border: 1.5px solid currentColor; border-radius: 99px; background: none; font-size: 16px; font-weight: 600; }
+  .plaatsen [aria-expanded=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .strook { position: relative; display: flex; flex: 1; min-width: 0; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; padding-right: 14px; } .strook::-webkit-scrollbar { display: none; }
+  .strook a { flex: none; display: flex; align-items: center; min-height: 44px; padding: 0 11px; white-space: nowrap; text-decoration: none; color: var(--zacht); font-size: 16px; }
+  .strook .hier { color: var(--ink); font-weight: 700; box-shadow: inset 0 -3px var(--accent); }
+  .route { display: none; } .kaart-open .route { display: block; }
+  .inhoud, .verhaal { scroll-margin-top: 70px; }
+  .volgorde button, .kaal, .balk nav a { min-height: 44px; } .kaal, .balk nav a { display: inline-flex; align-items: center; font-size: 16px; }
+  .balk { padding-bottom: 6px; }
+}
+@media (max-width: 600px) {
+  h2, .reistekst strong { hyphens: auto; -webkit-hyphens: auto; }
+  .omslag > img { height: 42svh; }
+  .volgorde { margin-bottom: 22px; } .volgorde button { flex: 1; padding-inline: 8px; }
+  .reacties .knop { width: 100%; min-height: 48px; }
+  /* Extra foto's: een strook om door te vegen, van rand tot rand */
+  .fotos, .fotos.aantal-1 { display: flex; gap: 10px; margin-inline: -20px; padding-inline: 20px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 20px; overscroll-behavior-x: contain; scrollbar-width: none; } .fotos::-webkit-scrollbar { display: none; }
+  .fotos .foto { flex: 0 0 84%; scroll-snap-align: start; } .fotos .foto:only-child { flex-basis: 100%; }
+  .fotos img, .fotos.aantal-1 img { aspect-ratio: 4/3; }
+  #kijker button { width: 46px; height: 46px; } .vorige, .volgende { top: auto !important; bottom: calc(70px + env(safe-area-inset-bottom)); }
+}
+#kijker:focus { outline: none; }
+/* Zodat de iPhone het wachtwoord onder een herkenbare naam bewaart */
+.onzichtbaar { position: absolute; width: 1px; height: 1px; padding: 0; border: 0; opacity: 0; pointer-events: none; }
+.dag { display: none; }

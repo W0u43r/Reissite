@@ -1,0 +1,66 @@
+/* Varianten op het ontwerp Wegwijzer. Ze erven alles van [data-thema=wegwijzer] en passen het bord en de indeling aan. */
+
+/* NACHTRIT: hetzelfde gele bord in de koplampen, met de middenstreep langs elk verhaal. */
+[data-bord=nacht][data-thema] { --bg: #26292b; --ink: #f3f3ef; --zacht: #b9bebf; --lijn: #50565a; --vlak: #35393b; --accent: #ffc814; --op-accent: #0d0d0d; }
+[data-bord=nacht] .balk { background: transparent !important; }
+[data-bord=nacht] .omslagtekst { color: #0d0d0d; }
+[data-bord=nacht] .omslag > img { -webkit-mask: linear-gradient(#000 60%, transparent); mask: linear-gradient(#000 60%, transparent); }
+[data-bord=nacht] .route .weg { stroke: #0f1112 !important; } [data-bord=nacht] .route .stip { fill: #26292b !important; stroke: #f3f3ef !important; } [data-bord=nacht] .route .hier .stip { fill: #ffc814 !important; }
+[data-bord=nacht] .strook .hier { color: #0d0d0d; }
+[data-bord=nacht] .verhaal { position: relative; padding-left: 34px; }
+[data-bord=nacht] .verhaal::before { content: ""; position: absolute; left: 6px; top: 4px; bottom: -84px; width: 6px; background: repeating-linear-gradient(#ffc814 0 34px, transparent 34px 60px); }
+[data-bord=nacht] .verhaal:last-child::before { bottom: 0; }
+[data-bord=nacht] .fout { color: #ffb4a8; }
+@media (max-width: 600px) {
+  [data-bord=nacht] .verhaal { padding-left: 24px; } [data-bord=nacht] .verhaal::before { left: 0; bottom: -64px; width: 5px; }
+  [data-bord=nacht][data-thema] .hoofdfoto { margin-inline: 0 -20px; } [data-bord=nacht][data-thema] .hoofdfoto figcaption { padding-inline: 0 20px; } [data-bord=nacht][data-thema] .fotos { margin-left: 0; padding-left: 0; scroll-padding-left: 0; }
+}
+
+/* SNELWEG: blauwe borden boven de weg. De hele kop van een verhaal is een bord. */
+[data-bord=snelweg][data-thema] { --bg: #eef1f4; --ink: #10131a; --zacht: #4b5463; --lijn: #c3cad4; --accent: #0a4da3; --op-accent: #fff; --geel: #0a4da3; }
+[data-bord=snelweg] .omslagtekst, [data-bord=snelweg] .kop, [data-bord=snelweg] .reistekst strong { color: #fff; }
+[data-bord=snelweg] .omslag { padding-top: 0; }
+[data-bord=snelweg][data-thema] .omslagtekst { position: absolute; top: 0; left: 50%; transform: translateX(-50%); width: min(860px, calc(100% - 40px)); max-width: none; margin: 0; text-align: left; padding: 42px 96px 24px 32px; border-radius: 0 0 14px 14px; box-shadow: inset 0 4px 0 #35393b, inset 0 0 0 4px var(--geel), inset 0 0 0 7px #fff; }
+[data-bord=snelweg] .omslagtekst::after { content: ""; position: absolute; right: 34px; bottom: 28px; width: 40px; height: 54px; background: #fff; clip-path: polygon(36% 0, 64% 0, 64% 52%, 100% 52%, 50% 100%, 0 52%, 36% 52%); }
+[data-bord=snelweg] .intro { text-align: left !important; } [data-bord=snelweg] .intro p { margin: 0 !important; }
+[data-bord=snelweg] .kop { background: var(--geel); padding: 20px 24px 16px; border-radius: 12px 12px 0 0; box-shadow: inset 0 0 0 3px var(--geel), inset 0 0 0 5px #fff; display: flex; flex-direction: column-reverse; gap: 8px; }
+[data-bord=snelweg] .kop .concept { align-self: flex-start; }
+[data-bord=snelweg] .waar { color: #fff; margin: 0; justify-content: space-between; } [data-bord=snelweg][data-thema] .plaats { background: #fff; color: #0a4da3; clip-path: none; border-radius: 5px; padding: 8px 12px 4px; font-size: 18px; }
+[data-bord=snelweg] .hoofdfoto { margin-top: 0; }
+[data-bord=snelweg] .route .weg { stroke: #56606e !important; } [data-bord=snelweg] .route .streep { stroke: #fff !important; } [data-bord=snelweg] .route .hier .stip { stroke: #fff !important; } [data-bord=snelweg] .route .stip { stroke: #0a4da3 !important; }
+[data-bord=snelweg] .strook .hier { color: #fff; } [data-bord=snelweg] .reistekst strong { box-shadow: inset 0 0 0 2px var(--geel), inset 0 0 0 4px #fff !important; }
+@media (max-width: 600px) { [data-bord=snelweg][data-thema] .omslagtekst { width: calc(100% - 24px); padding: 28px 64px 16px 22px; } [data-bord=snelweg] .omslagtekst::after { right: 22px; bottom: 22px; width: 30px; height: 42px; } [data-bord=snelweg][data-thema] .kop { margin-inline: -20px; border-radius: 0; padding: 20px 20px 14px; } }
+
+/* HANDWIJZER: de witte Nederlandse wegwijzer met rode letters, aan een blauw-witte paal. */
+[data-bord=handwijzer][data-thema] { --bg: #d9e6cf; --ink: #1c2a1c; --zacht: #455443; --lijn: #a9bd9d; --vlak: #c8d8bc; --accent: #c4161c; --op-accent: #fff; --geel: #fff; }
+[data-bord=handwijzer] .balk { background: transparent !important; color: var(--ink) !important; }
+[data-bord=handwijzer][data-thema] .omslagtekst { margin-left: max(20px, calc(50% - 580px)); margin-top: -112px; text-align: left; color: #c4161c; padding: 26px 92px 18px 30px; border-radius: 0; box-shadow: none; clip-path: polygon(0 0, calc(100% - 54px) 0, 100% 50%, calc(100% - 54px) 100%, 0 100%); }
+[data-bord=handwijzer] .intro { text-align: left !important; } [data-bord=handwijzer] .intro p { margin: 0 !important; }
+[data-bord=handwijzer] .plaats, [data-bord=handwijzer] .reistekst strong { color: #c4161c !important; }
+[data-bord=handwijzer][data-thema] .reistekst strong { box-shadow: none; border-radius: 0; margin-left: 0; padding-right: 44px; clip-path: polygon(0 0, calc(100% - 24px) 0, 100% 50%, calc(100% - 24px) 100%, 0 100%); }
+[data-bord=handwijzer] .verhaal { position: relative; padding-left: 40px; }
+[data-bord=handwijzer] .verhaal::before { content: ""; position: absolute; left: 6px; top: -10px; bottom: -34px; width: 14px; border-radius: 7px 7px 0 0; background: repeating-linear-gradient(#1f56a8 0 46px, #fff 46px 92px); box-shadow: inset -4px 0 0 rgba(0, 0, 0, .13); }
+[data-bord=handwijzer] .waar { margin-left: -40px; position: relative; } [data-bord=handwijzer][data-thema] .plaats { font-size: 25px; padding: 15px 46px 10px 18px; clip-path: polygon(0 0, calc(100% - 28px) 0, 100% 50%, calc(100% - 28px) 100%, 0 100%); }
+[data-bord=handwijzer] .route .weg { stroke: #fff !important; stroke-width: 13 !important; } [data-bord=handwijzer] .route .streep { stroke: #c4161c !important; stroke-width: 3 !important; } [data-bord=handwijzer] .route .stip { stroke: #1f56a8 !important; } [data-bord=handwijzer] .route .hier .stip { fill: #c4161c !important; stroke: #fff !important; }
+[data-bord=handwijzer] .strook .hier { color: #c4161c; }
+@media (max-width: 600px) {
+  [data-bord=handwijzer][data-thema] .omslagtekst { margin: -76px 0 0; max-width: calc(100% - 12px); padding: 22px 58px 13px 20px; clip-path: polygon(0 0, calc(100% - 38px) 0, 100% 50%, calc(100% - 38px) 100%, 0 100%); }
+  [data-bord=handwijzer] .verhaal { padding-left: 28px; } [data-bord=handwijzer] .verhaal::before { left: -4px; width: 12px; } [data-bord=handwijzer] .waar { margin-left: -28px; }
+  [data-bord=handwijzer][data-thema] .hoofdfoto { margin-inline: 0 -20px; } [data-bord=handwijzer][data-thema] .hoofdfoto figcaption { padding-inline: 0 20px; } [data-bord=handwijzer][data-thema] .fotos { margin-left: 0; padding-left: 0; scroll-padding-left: 0; }
+}
+
+/* TOERISTENROUTE: bruine borden voor bezienswaardigheden, de foto's zelf ingelijst als bord. */
+[data-bord=toerist][data-thema] { --bg: #dfe7ea; --ink: #2b1a10; --zacht: #5d4c42; --lijn: #b4c0c5; --vlak: #cfd9dd; --accent: #6d3a1c; --op-accent: #fff; --geel: #6d3a1c; }
+[data-bord=toerist] .balk { background: #6d3a1c !important; }
+[data-bord=toerist] .omslag { padding: 24px 24px 0; max-width: 1200px !important; }
+[data-bord=toerist][data-thema] .omslag > img { border-radius: 20px; border: 5px solid #fff; outline: 9px solid #6d3a1c; outline-offset: -1px; height: min(58vh, 520px); }
+[data-bord=toerist][data-thema] .omslagtekst { color: #fff; margin-top: -58px; border-radius: 16px; box-shadow: 0 0 0 1px #6d3a1c, inset 0 0 0 4px var(--geel), inset 0 0 0 7px #fff; }
+[data-bord=toerist] .hoofdfoto { margin-top: 0; } [data-bord=toerist][data-thema] .hoofdfoto img { border-radius: 16px; border: 4px solid #fff; box-shadow: 0 0 0 7px #6d3a1c; } [data-bord=toerist] .hoofdfoto { padding: 7px; } [data-bord=toerist] .hoofdfoto figcaption { padding-top: 16px; }
+[data-bord=toerist] .foto img { border-radius: 12px; }
+[data-bord=toerist] .waar { position: relative; z-index: 1; } [data-bord=toerist][data-thema] .plaats { color: #fff; clip-path: none; border-radius: 9px; padding: 12px 16px 8px; box-shadow: inset 0 0 0 2px var(--geel), inset 0 0 0 4px #fff; } [data-bord=toerist] .kop h2 { margin-bottom: 14px; }
+[data-bord=toerist] .route .weg { stroke: #6d3a1c !important; stroke-width: 15 !important; } [data-bord=toerist] .route .streep { stroke: #fff !important; } [data-bord=toerist] .route .stip { stroke: #6d3a1c !important; } [data-bord=toerist] .route .hier .stip { fill: #fff !important; stroke: #6d3a1c !important; stroke-width: 7 !important; }
+[data-bord=toerist] .strook .hier { color: #fff; } [data-bord=toerist] .reistekst strong { color: #fff; box-shadow: inset 0 0 0 2px var(--geel), inset 0 0 0 4px #fff !important; }
+@media (max-width: 600px) { [data-bord=toerist] .omslag { padding: 18px 20px 0; } [data-bord=toerist][data-thema] .omslag > img { height: 40svh; } [data-bord=toerist][data-thema] .omslagtekst { max-width: calc(100% - 28px); margin-top: -46px; } [data-bord=toerist][data-thema] .hoofdfoto { margin-inline: -7px; } [data-bord=toerist][data-thema] .hoofdfoto figcaption { padding-inline: 7px; } }
+
+/* Het tabje van de gekozen plaats is steeds een klein bordje */
+[data-thema=wegwijzer][data-bord] .strook .hier { padding-top: 3px; }

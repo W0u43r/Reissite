@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="nl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Onze reizen</title>
+  <link rel="icon" href="icoon.svg">
+  <link rel="apple-touch-icon" href="icoon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="apple-mobile-web-app-title" content="Reizen">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <script src="js/config.js"></script>
+  <script>
+    const T = { strak: '', 'strak-vlak': 'Bricolage+Grotesque:opsz,wght@12..96,800', 'strak-stift': '', 'strak-dag': 'Archivo:wdth,wght@85,700', 'strak-vel': '', wegwijzer: 'Overpass:wght@400;600;800;900', 'wegwijzer-nacht': 'Overpass:wght@400;600;800;900', 'wegwijzer-snelweg': 'Overpass:wght@400;600;800;900', 'wegwijzer-handwijzer': 'Overpass:wght@400;600;800;900', 'wegwijzer-toerist': 'Overpass:wght@400;600;800;900', plakboek: 'Patrick+Hand&family=Gochi+Hand', panorama: 'Familjen+Grotesk:wght@400;500;700', ansichtkaart: 'Shrikhand&family=Karla:wght@400;600;700&family=Kalam' };
+    const gevraagd = new URLSearchParams(location.search).get('thema');
+    const thema = Object.hasOwn(T, gevraagd ?? '') ? gevraagd : SITE.thema;
+    window.SITE_THEMA = thema;
+    // wegwijzer-nacht = ontwerp wegwijzer met bord nacht
+    const [ontwerp, bord] = thema.split('-');
+    document.documentElement.dataset.thema = ontwerp;
+    if (bord) document.documentElement.dataset.bord = bord;
+    // Balk van de iPhone in de kleur van het ontwerp, en Safari mag de kleuren niet zelf donker maken
+    document.querySelector('[name=theme-color]').content = { wegwijzer: '#35393b', 'wegwijzer-nacht': '#26292b', 'wegwijzer-snelweg': '#35393b', 'wegwijzer-handwijzer': '#d9e6cf', 'wegwijzer-toerist': '#6d3a1c', plakboek: '#35363b', panorama: '#0c3a40', ansichtkaart: '#8ccbd4' }[thema] || '#ffffff';
+    if (thema === 'plakboek' || thema === 'wegwijzer-nacht' || thema === 'panorama') document.querySelector('[name=color-scheme]').content = 'dark';
+    if (T[thema]) document.write(`<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=${T[thema]}&display=swap">`);
+  </script>
+  <link rel="stylesheet" href="css/basis.css">
+  <link rel="stylesheet" href="css/themas.css">
+  <link rel="stylesheet" href="css/wegwijzers.css">
+  <link rel="stylesheet" href="css/strakgeel.css">
+</head>
+<body>
+  <div id="app"></div>
+  <dialog id="kijker" tabindex="-1" autofocus aria-label="Foto groot bekijken">
+    <img alt="">
+    <p></p>
+    <button class="dicht" aria-label="Sluiten">×</button>
+    <button class="vorige" aria-label="Vorige foto">‹</button>
+    <button class="volgende" aria-label="Volgende foto">›</button>
+  </dialog>
+  <script src="js/api.js"></script>
+  <script src="js/site.js"></script>
+</body>
+</html>

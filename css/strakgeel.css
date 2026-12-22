@@ -1,0 +1,54 @@
+/* Varianten op Strak: wit, zwart en één kleur (standaard geel). De kleur is altijd een vlak met zwarte tekst erop, nooit tekst op wit. */
+[data-thema=strak][data-bord] { --geel: var(--kleur, #ffd60a); /* gekozen kleur, zie index.html */ --accent: #16181d; --op-accent: #fff; --lijn: #e4e4e0; }
+[data-thema=strak][data-bord] .knop:not(.licht) { background: var(--geel); color: #16181d; }
+[data-thema=strak][data-bord] .route .weg { stroke: #16181d; stroke-width: 2.5; } [data-thema=strak][data-bord] .route .stip { stroke-width: 2.5; } [data-thema=strak][data-bord] .route .hier .stip { fill: var(--geel); stroke: #16181d; r: 10px; }
+[data-thema=strak][data-bord] .strook .hier { box-shadow: inset 0 -5px var(--geel); }
+
+/* S1. GEEL VLAK: een groot geel vlak met de titel, de foto schuift eroverheen. Reacties sluiten af in geel. */
+[data-thema=strak][data-bord=vlak] { --kopletter: "Bricolage Grotesque", "Avenir Next", sans-serif; }
+[data-bord=vlak] .balk { max-width: none; background: var(--geel); padding-inline: max(20px, calc(50vw - 580px)); }
+[data-bord=vlak][data-thema] .omslag { max-width: none; padding: 0 max(20px, calc(50vw - 580px)); gap: 34px; background: linear-gradient(var(--geel) calc(100% - 150px), var(--bg) 0); }
+[data-bord=vlak][data-thema] .omslag > img { border-radius: 0; height: min(56vh, 520px); }
+[data-bord=vlak][data-thema] h1 { font-size: clamp(46px, 9vw, 116px); font-weight: 800; line-height: .94; letter-spacing: -.045em; max-width: 9em; } [data-bord=vlak] h2 { font-weight: 800; letter-spacing: -.03em; }
+[data-bord=vlak][data-thema] .wanneer { color: #16181d; font-size: 19px; margin-top: 16px; }
+[data-bord=vlak] figure img, [data-bord=vlak][data-thema] .reisfoto { border-radius: 0; }
+[data-bord=vlak][data-thema] .verhaal h2 { font-size: clamp(34px, 5vw, 54px); line-height: 1; }
+/* Startpagina: elke reis in haar eigen kleur, de rest blijft wit */
+[data-bord=vlak] .balk:not(:has(+ .reispagina)) { background: var(--bg); }
+[data-bord=vlak] .reislijst { align-items: start; } [data-bord=vlak] .reis { background: var(--geel); }
+[data-bord=vlak][data-thema] .reisfoto.leeg { background: none; aspect-ratio: 3/1; }
+[data-bord=vlak] .reistekst { color: #16181d; padding: 18px 20px 20px; } [data-bord=vlak] .reistekst strong { font-weight: 800; font-size: 32px; line-height: 1.05; letter-spacing: -.03em; margin-bottom: 8px; }
+[data-bord=vlak] .reacties { background: var(--geel); border: 0; padding: 22px 24px 24px; } [data-bord=vlak] .reacties time { color: #16181d; } [data-bord=vlak][data-thema] .reacties .knop { background: #16181d; color: #fff; }
+@media (max-width: 600px) { [data-bord=vlak][data-thema] .omslag { padding: 0 0 0 20px; gap: 24px; background: linear-gradient(var(--geel) calc(100% - 90px), var(--bg) 0); } [data-bord=vlak][data-thema] .omslagtekst { padding: 14px 20px 0 0; } [data-bord=vlak][data-thema] .omslag > img { height: 38svh; } [data-bord=vlak] .reacties { margin-inline: -20px; padding-inline: 20px; } }
+
+/* S2. MARKEERSTIFT: bijna alles wit, geel alleen als streep door de titels. */
+[data-bord=stift] :is(h1, .verhaal h2, .reistekst strong) { display: inline; background: linear-gradient(transparent 58%, var(--geel) 58% 94%, transparent 94%); -webkit-box-decoration-break: clone; box-decoration-break: clone; padding: 0 .12em; margin-left: -.12em; }
+[data-bord=stift] .omslagtekst { line-height: 1; } [data-bord=stift][data-thema] h1 { font-size: clamp(38px, 6.4vw, 72px); line-height: 1.16; } [data-bord=stift] .wanneer { margin-top: 18px; line-height: 1.5; }
+[data-bord=stift] .reistekst strong { justify-self: start; }
+[data-bord=stift] .plaats { color: var(--ink); } [data-bord=stift][data-thema] .verhaal h2 { font-size: clamp(29px, 4vw, 40px); line-height: 1.22; }
+[data-bord=stift] .tekst { font-size: 19px; line-height: 1.65; } [data-bord=stift] .hoofdfoto { margin: 26px 0; } [data-bord=stift] .verhaal { margin-bottom: 120px; } [data-bord=stift] .reizen h1 { display: table; margin-bottom: 28px; }
+@media (max-width: 600px) { [data-bord=stift][data-thema] .omslag { padding: 0 20px; } [data-bord=stift][data-thema] .omslagtekst { padding: 14px 0 6px; } [data-bord=stift][data-thema] .omslag > img { border-radius: 16px; height: auto; aspect-ratio: 4/5; } [data-bord=stift][data-thema] .hoofdfoto { margin-inline: 0; } [data-bord=stift][data-thema] .hoofdfoto img { border-radius: 16px; } [data-bord=stift][data-thema] .hoofdfoto figcaption { padding-inline: 0; } [data-bord=stift] .verhaal { margin-bottom: 92px; } }
+
+/* S3. DAGBOEK: elke dag begint met een geel datumblok, een lijn verbindt de dagen. */
+[data-thema=strak][data-bord=dag] { --kopletter: "Archivo", "Avenir Next Condensed", sans-serif; }
+[data-bord=dag] :is(h1, h2, .merk, .reistekst strong) { font-stretch: 85%; font-weight: 700; } [data-bord=dag][data-thema] h1 { font-size: clamp(40px, 7vw, 84px); line-height: .98; }
+[data-bord=dag][data-thema] :is(.omslag > img, figure img, .reisfoto) { border-radius: 0; }
+[data-bord=dag][data-thema] .wanneer { width: fit-content; background: var(--geel); color: #16181d; font-weight: 600; padding: 6px 12px; margin-top: 14px; }
+[data-bord=dag] .kop { display: grid; grid-template-columns: 88px minmax(0, 1fr); column-gap: 18px; align-items: center; }
+[data-bord=dag] .dag { display: grid; grid-row: 1/3; width: 88px; height: 88px; background: var(--geel); place-content: center; text-align: center; font: 600 16px/1.1 var(--letter); } [data-bord=dag] .dag b { font: 700 48px/.9 var(--kopletter); font-stretch: 85%; letter-spacing: -.03em; }
+[data-bord=dag] .kop .waar { align-self: end; margin: 0; } [data-bord=dag] .kop h2 { align-self: start; line-height: 1.04; } [data-bord=dag] .kop .concept { grid-column: 2; justify-self: start; } [data-bord=dag] .plaats { color: var(--zacht); font-weight: 600; }
+[data-bord=dag] .kop time { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (min-width: 601px) { [data-bord=dag] .verhaal { position: relative; } [data-bord=dag] .verhaal > :not(.kop) { margin-left: 106px; } [data-bord=dag] .verhaal::before { content: ""; position: absolute; left: 43px; top: 88px; bottom: -84px; width: 2px; background: var(--ink); } [data-bord=dag] .verhaal:last-child::before { bottom: 0; } }
+@media (max-width: 600px) { [data-bord=dag] .kop { grid-template-columns: 76px minmax(0, 1fr); column-gap: 14px; } [data-bord=dag] .dag { width: 76px; height: 76px; margin-left: 0; } [data-bord=dag] .dag b { font-size: 42px; } [data-bord=dag][data-thema] .verhaal h2 { font-size: 28px; } [data-bord=dag][data-thema] .omslag > img { height: 44svh; } }
+
+/* S4. FOTO VOOROP: foto's eerst, de tekst schuift er als een wit vel overheen. Voelt als een app. */
+[data-bord=vel] .omslag:not(.leeg) { max-width: none; } [data-bord=vel][data-thema] .omslag { flex-direction: column; gap: 0; padding: 0; } [data-bord=vel][data-thema] .omslag > img { border-radius: 0; height: 66svh; }
+[data-bord=vel][data-thema] .omslag:not(.leeg) .omslagtekst { position: relative; margin-top: -34px; background: var(--bg); border-radius: 34px 34px 0 0; padding: 30px max(20px, calc(50vw - 580px)) 0; }
+[data-bord=vel][data-thema] body:has(.omslag:not(.leeg)) .balk { position: absolute; z-index: 3; left: 0; right: 0; max-width: none; padding-inline: max(20px, calc(50vw - 580px)); color: #fff; text-shadow: 0 1px 10px rgba(0, 0, 0, .65); }
+[data-bord=vel] .verhaal { display: flex; flex-direction: column; } [data-bord=vel] .hoofdfoto { order: -1; margin: 0; } [data-bord=vel] .hoofdfoto figcaption { display: none; }
+[data-bord=vel][data-thema] figure img, [data-bord=vel][data-thema] .reisfoto { border-radius: 24px; } [data-bord=vel] .hoofdfoto img { aspect-ratio: 4/3; }
+[data-bord=vel] .kop { position: relative; z-index: 1; margin-bottom: 12px; } [data-bord=vel] .waar { margin-bottom: 10px; } [data-bord=vel] .plaats { background: var(--geel); color: #16181d; border-radius: 99px; padding: 8px 18px; font-size: 17px; }
+[data-bord=vel] .verhaal:not(.zonder-foto) .waar { margin: -22px 0 12px 18px; } [data-bord=vel] .verhaal:not(.zonder-foto) time { padding-top: 22px; }
+[data-bord=vel] .knop { border-radius: 99px; } [data-bord=vel] .reacties { background: #f5f5f2; border: 0; border-radius: 24px; padding: 20px 22px 22px; }
+[data-bord=vel][data-thema] .strook .hier { background: var(--geel); border-radius: 99px; box-shadow: none; } [data-bord=vel] .strook a { padding-inline: 15px; }
+@media (max-width: 600px) { [data-bord=vel][data-thema] .hoofdfoto { margin-inline: -10px; } [data-bord=vel] .hoofdfoto img { aspect-ratio: 1; } [data-bord=vel][data-thema] .omslag > img { height: 56svh; } [data-bord=vel] .verhaal:not(.zonder-foto) .waar { margin-left: 8px; } [data-bord=vel] .reacties { margin-inline: -10px; } }

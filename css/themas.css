@@ -1,0 +1,113 @@
+/* A. STRAK: wit, zwart, één blauw. Zoals de puzzelmaker. */
+[data-thema=strak] .omslag { padding: 0 20px; display: flex; flex-direction: column-reverse; gap: 22px; }
+[data-thema=strak] .omslag > img { border-radius: 14px; }
+[data-thema=strak] .omslagtekst { padding-top: 26px; }
+[data-thema=strak] h1 { font-size: clamp(36px, 6vw, 60px); letter-spacing: -.03em; }
+[data-thema=strak] h2 { letter-spacing: -.02em; }
+[data-thema=strak] .wanneer { color: var(--zacht); margin-top: 8px; }
+[data-thema=strak] figure img { border-radius: var(--rond); }
+[data-thema=strak] .route .weg { stroke: var(--accent); stroke-width: 4; }
+[data-thema=strak] .knop.licht { border-color: var(--lijn); }
+
+/* B. WEGWIJZER: Noorse gele borden, asfalt en een middenstreep. */
+[data-thema=wegwijzer] { --bg: #e8ebea; --ink: #0d0d0d; --zacht: #4a5052; --lijn: #b9c0c0; --vlak: #d6dbda; --accent: #0d0d0d; --op-accent: #ffc814; --geel: #ffc814; --rond: 6px; --letter: Overpass, "DIN Alternate", "Arial Narrow", sans-serif; }
+[data-thema=wegwijzer] body { font-size: 18px; }
+[data-thema=wegwijzer] .balk { max-width: none; background: #35393b; color: #fff; }
+[data-thema=wegwijzer] h1, [data-thema=wegwijzer] h2, [data-thema=wegwijzer] .reistekst strong { font-weight: 800; letter-spacing: -.015em; }
+[data-thema=wegwijzer] .omslag { max-width: none; }
+[data-thema=wegwijzer] .omslag > img { height: min(64vh, 580px); }
+[data-thema=wegwijzer] .omslagtekst { position: relative; width: fit-content; max-width: calc(100% - 40px); margin: -92px auto 0; background: var(--geel); padding: 22px 38px 18px; border-radius: 14px; box-shadow: inset 0 0 0 4px var(--geel), inset 0 0 0 9px #0d0d0d; text-align: center; }
+[data-thema=wegwijzer] .omslagtekst h1 { font-size: clamp(30px, 5.6vw, 62px); }
+[data-thema=wegwijzer] .wanneer { font-weight: 600; font-size: 20px; }
+[data-thema=wegwijzer] .intro { text-align: center; padding-top: 32px; font-weight: 600; } [data-thema=wegwijzer] .intro p { margin: 0 auto; max-width: 34em; }
+[data-thema=wegwijzer] .plaats, [data-thema=wegwijzer] .reistekst strong { background: var(--geel); color: #0d0d0d; width: fit-content; }
+[data-thema=wegwijzer] .plaats { font-weight: 800; font-size: 22px; line-height: 1; padding: 12px 34px 8px 16px; clip-path: polygon(0 0, calc(100% - 20px) 0, 100% 50%, calc(100% - 20px) 100%, 0 100%); }
+[data-thema=wegwijzer] .waar { margin-bottom: 14px; gap: 6px 16px; font-weight: 600; }
+[data-thema=wegwijzer] .reistekst strong { padding: 12px 18px 7px; border-radius: 8px; box-shadow: inset 0 0 0 2px var(--geel), inset 0 0 0 5px #0d0d0d; margin: -40px 0 8px 16px; position: relative; }
+[data-thema=wegwijzer] .route .weg { stroke: #35393b; stroke-width: 19; }
+[data-thema=wegwijzer] .route .streep { stroke: var(--geel); stroke-width: 2.5; stroke-dasharray: 8 9; stroke-linecap: butt; }
+[data-thema=wegwijzer] .route .stip { stroke: #0d0d0d; fill: #fff; stroke-width: 4; r: 9px; } [data-thema=wegwijzer] .route .hier .stip { fill: var(--geel); stroke: #0d0d0d; r: 12px; }
+[data-thema=wegwijzer] .route text { font-weight: 700; font-size: 15px; paint-order: stroke; stroke: var(--bg); stroke-width: 5px; } [data-thema=wegwijzer] .route .hier text { font-weight: 900; }
+
+/* C. PLAKBOEK: zwart albumpapier, wit potlood, ingeplakte foto's. */
+[data-thema=plakboek] { --bg: #35363b; --ink: #f7f6f2; --zacht: #cbccd0; --lijn: #6d6f76; --vlak: #44464c; --accent: #f6d55f; --op-accent: #26272b; --rond: 4px; --letter: "Patrick Hand", "Bradley Hand", "Comic Sans MS", cursive; --kopletter: "Gochi Hand", "Bradley Hand", cursive; }
+[data-thema=plakboek] body { font-size: 21px; line-height: 1.5; background: radial-gradient(rgba(255,255,255,.045) 1px, transparent 1.4px) 0 0/7px 7px, radial-gradient(rgba(0,0,0,.16) 1px, transparent 1.4px) 3px 4px/9px 9px, var(--bg); }
+[data-thema=plakboek] h1, [data-thema=plakboek] h2, [data-thema=plakboek] .merk, [data-thema=plakboek] .reistekst strong { font-weight: 400; }
+[data-thema=plakboek] .merk { font-size: 27px; } [data-thema=plakboek] .balk nav { font-size: 19px; }
+[data-thema=plakboek] h1 { font-size: clamp(46px, 8vw, 88px); line-height: .98; } [data-thema=plakboek] h2 { font-size: clamp(36px, 5vw, 50px); line-height: 1; }
+[data-thema=plakboek] .omslag { display: grid; grid-template-columns: 1fr 1.35fr; align-items: center; gap: 48px; padding: 28px 28px 20px; }
+[data-thema=plakboek] .omslagtekst { order: -1; } [data-thema=plakboek] .omslag > img { height: auto; aspect-ratio: 3/2; transform: rotate(1.6deg); }
+[data-thema=plakboek] .omslag > img, [data-thema=plakboek] figure img, [data-thema=plakboek] .reisfoto { border: 10px solid #fdfdfb; border-radius: 1px; box-shadow: 0 2px 3px rgba(0,0,0,.4), 0 9px 18px rgba(0,0,0,.25); }
+[data-thema=plakboek] .wanneer { color: var(--accent); font-size: 25px; margin-top: 14px; } [data-thema=plakboek] .intro { font-size: 25px; line-height: 1.35; }
+[data-thema=plakboek] .hoofdfoto { transform: rotate(-1.1deg); margin: 26px 0; } [data-thema=plakboek] .verhaal:nth-of-type(even) .hoofdfoto { transform: rotate(1.2deg); }
+[data-thema=plakboek] .foto:nth-child(odd) { transform: rotate(1.4deg); } [data-thema=plakboek] .foto:nth-child(even) { transform: rotate(-1.7deg) translateY(10px); }
+[data-thema=plakboek] figure button { position: relative; }
+/* fotohoekjes */
+[data-thema=plakboek] figure button::before, [data-thema=plakboek] figure button::after { content: ""; position: absolute; width: 36px; height: 36px; background: #17181a; z-index: 1; }
+[data-thema=plakboek] figure button::before { top: -5px; left: -5px; clip-path: polygon(0 0, 100% 0, 0 100%); } [data-thema=plakboek] figure button::after { bottom: -5px; right: -5px; clip-path: polygon(100% 0, 100% 100%, 0 100%); }
+[data-thema=plakboek] figcaption { text-align: center; color: var(--ink); font-size: 20px; padding-top: 10px; }
+[data-thema=plakboek] .waar, [data-thema=plakboek] .reistekst, [data-thema=plakboek] .volgorde button { font-size: 20px; } [data-thema=plakboek] .reistekst strong { font-size: 36px; } [data-thema=plakboek] .plaats { font-weight: 400; }
+[data-thema=plakboek] .route .weg { stroke: #f7f6f2; stroke-width: 2.5; stroke-dasharray: 9 8; } [data-thema=plakboek] .route text { font-size: 19px; font-weight: 400; } [data-thema=plakboek] .route .stip { stroke-width: 2.5; }
+[data-thema=plakboek] .reacties { border-top: 2px dashed var(--lijn); } [data-thema=plakboek] .reacties :is(h3, strong, label) { font-weight: 400; font-size: 21px; } [data-thema=plakboek] .reacties strong { color: var(--accent); } [data-thema=plakboek] .reacties time { font-size: 18px; }
+[data-thema=plakboek] .knop { font-weight: 400; font-size: 20px; } [data-thema=plakboek] .fout { color: #ffb4a8; }
+@media (max-width: 760px) { [data-thema=plakboek] .omslag { grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 14px 20px; } [data-thema=plakboek] :is(figure img, .omslag > img, .reisfoto) { border-width: 7px; } }
+
+/* D. PANORAMA: foto's over de volle breedte, fjordgroen eromheen. */
+[data-thema=panorama] { --bg: #0c3a40; --ink: #ecf6f4; --zacht: #a9ccca; --lijn: #2f6268; --vlak: #17494f; --accent: #9fe0d6; --op-accent: #0c3a40; --rond: 0px; --letter: "Familjen Grotesk", "Avenir Next", sans-serif; }
+[data-thema=panorama] body { font-size: 19px; }
+[data-thema=panorama] h1, [data-thema=panorama] h2 { font-weight: 500; letter-spacing: -.035em; line-height: 1; }
+[data-thema=panorama] .balk { position: absolute; z-index: 3; left: 0; right: 0; max-width: none; padding: 20px 4vw; text-shadow: 0 1px 8px rgba(0,30,35,.7); }
+[data-thema=panorama] .omslag { max-width: none; } [data-thema=panorama] .omslag > img { height: 100vh; height: 100svh; }
+[data-thema=panorama] .omslagtekst { position: absolute; inset: auto 0 0; padding: 30vh 4vw 5vh; background: linear-gradient(transparent, rgba(12,58,64,.72) 65%, var(--bg)); }
+[data-thema=panorama] .omslag.leeg .omslagtekst { position: static; }
+[data-thema=panorama] .omslagtekst h1 { font-size: clamp(46px, 10vw, 148px); max-width: 9em; } [data-thema=panorama] .wanneer { font-size: 22px; margin-top: 16px; }
+[data-thema=panorama] .intro { max-width: none; padding: 5vh 4vw 0; font-size: clamp(22px, 2.6vw, 34px); line-height: 1.3; } [data-thema=panorama] .intro p { max-width: 27em; }
+[data-thema=panorama] .inhoud { max-width: none; padding: 7vh 0 0; grid-template-columns: minmax(0, 1fr); gap: 30px; }
+[data-thema=panorama] .verhalen, [data-thema=panorama] .route { grid-area: 1/1; }
+[data-thema=panorama] .route { z-index: 2; justify-self: end; width: 214px; top: calc(100vh - 300px); margin: 0 2vw 2vw 0; padding: 14px 10px; background: rgba(12,58,64,.88); }
+[data-thema=panorama] .route svg { max-height: 250px; } [data-thema=panorama] .route text { font-size: 17px; } [data-thema=panorama] .route .weg { stroke: var(--accent); stroke-width: 3; }
+[data-thema=panorama] .volgorde { padding: 0 4vw; } [data-thema=panorama] .volgorde button { border-radius: 0; }
+[data-thema=panorama] .verhaal { display: grid; grid-template-columns: minmax(0, 1fr); margin-bottom: 14vh; scroll-margin-top: 0; }
+[data-thema=panorama] .hoofdfoto { grid-area: 1/1; margin: 0; } [data-thema=panorama] .hoofdfoto img { height: 92vh; max-height: none; object-fit: cover; } [data-thema=panorama] .hoofdfoto figcaption { display: none; }
+[data-thema=panorama] .kop { grid-area: 1/1; align-self: end; z-index: 1; pointer-events: none; padding: 26vh 4vw 5vh; background: linear-gradient(transparent, rgba(12,58,64,.72) 65%, var(--bg)); } [data-thema=panorama] .zonder-foto .kop { padding: 0 4vw; background: none; }
+[data-thema=panorama] .kop h2 { font-size: clamp(38px, 6.6vw, 92px); max-width: 11em; } [data-thema=panorama] .waar { font-size: 20px; color: var(--ink); margin-bottom: 12px; }
+[data-thema=panorama] :is(.tekst, .reacties) { width: min(680px, 92vw); margin-left: 4vw; } [data-thema=panorama] .tekst { margin-top: 8px; font-size: 21px; }
+[data-thema=panorama] .fotos { gap: 6px; margin-top: 6vh; } [data-thema=panorama] .fotos.aantal-1 img { max-height: 90vh; object-fit: cover; } [data-thema=panorama] .fotos figcaption { padding-left: 4vw; }
+[data-thema=panorama] .reizen { max-width: none; padding: 100px 0 0; } [data-thema=panorama] .reizen h1 { padding: 0 4vw; } [data-thema=panorama] .reislijst { grid-template-columns: 1fr; gap: 6px; }
+[data-thema=panorama] .reis { position: relative; } [data-thema=panorama] .reisfoto { aspect-ratio: auto; height: 66vh; } [data-thema=panorama] .reistekst { position: absolute; inset: auto 0 0; padding: 22vh 4vw 30px; background: linear-gradient(transparent, rgba(12,58,64,.88)); color: var(--ink); } [data-thema=panorama] .reistekst strong { font-weight: 500; font-size: clamp(34px, 5vw, 66px); letter-spacing: -.03em; }
+[data-thema=panorama] .fout { color: #ffc2b8; }
+@media (max-width: 1100px) { [data-thema=panorama] .verhalen, [data-thema=panorama] .route { grid-area: auto; } [data-thema=panorama] .route { position: static; justify-self: center; width: min(380px, 92vw); margin: 0; background: none; } [data-thema=panorama] .route svg { max-height: none; } [data-thema=panorama] .route text { font-size: 15px; } }
+@media (max-width: 700px) { [data-thema=panorama] .hoofdfoto img { height: 72vh; } [data-thema=panorama] .omslag > img { height: 84svh; } }
+
+/* E. ANSICHTKAART: elk verhaal is een kaart, voorkant en achterkant. */
+[data-thema=ansichtkaart] { --bg: #8ccbd4; --ink: #1c2c58; --zacht: #3b4a70; --lijn: #b9c3d6; --vlak: #74b9c4; --accent: #d02f3c; --op-accent: #fff; --rond: 5px; --letter: Karla, "Gill Sans", sans-serif; --kopletter: Shrikhand, "Cooper Black", Georgia, serif; --hand: Kalam, "Bradley Hand", cursive; }
+[data-thema=ansichtkaart] h1, [data-thema=ansichtkaart] h2, [data-thema=ansichtkaart] .merk, [data-thema=ansichtkaart] .reistekst strong { font-weight: 400; }
+[data-thema=ansichtkaart] .merk { font-size: 23px; } [data-thema=ansichtkaart] h1 { font-size: clamp(40px, 7vw, 78px); }
+[data-thema=ansichtkaart] .omslag { padding: 0 20px; } [data-thema=ansichtkaart] .omslag > img, [data-thema=ansichtkaart] .reisfoto { border: 14px solid #fff; border-radius: 4px; }
+[data-thema=ansichtkaart] .omslag:not(.leeg) .omslagtekst { position: absolute; left: 58px; right: 58px; bottom: 36px; color: #fff; text-shadow: 0 2px 0 #1c2c58, 0 0 18px rgba(28,44,88,.55); } [data-thema=ansichtkaart] .wanneer { font-weight: 700; font-size: 20px; }
+@media (min-width: 901px) { [data-thema=ansichtkaart] .inhoud:not(.zonder-route) { grid-template-columns: 270px minmax(0, 800px); } }
+[data-thema=ansichtkaart] .route .weg { stroke: #fff; stroke-width: 5; } [data-thema=ansichtkaart] .route .streep { stroke: var(--accent); stroke-width: 5; stroke-dasharray: 9 12; stroke-linecap: butt; } [data-thema=ansichtkaart] .route .stip { fill: #fff; } [data-thema=ansichtkaart] .route .hier .stip { fill: var(--accent); stroke: #fff; } [data-thema=ansichtkaart] .route text { font-weight: 700; }
+[data-thema=ansichtkaart] .volgorde button { background: #fff; border-color: #fff; } [data-thema=ansichtkaart] .volgorde [aria-pressed=true] { background: var(--ink); border-color: var(--ink); color: #fff; }
+[data-thema=ansichtkaart] .verhaal { background: #fff; padding: 16px; border-radius: 4px; box-shadow: 0 1px 0 #6fb0bb, 0 14px 26px rgba(28,60,88,.2); display: grid; grid-template-columns: 1.45fr 1fr; grid-template-areas: "voor voor" "tekst stempel" "tekst kop" "fotos fotos" "post post"; grid-template-rows: auto auto 1fr; column-gap: 0; }
+[data-thema=ansichtkaart] .hoofdfoto { grid-area: voor; margin: 0 0 22px; position: relative; } [data-thema=ansichtkaart] .hoofdfoto img { aspect-ratio: 3/2; max-height: none; } [data-thema=ansichtkaart] .hoofdfoto figcaption { display: none; }
+[data-thema=ansichtkaart] .hoofdfoto:not([data-plaats=""])::before { content: "Groeten uit\A" attr(data-plaats); white-space: pre-wrap; position: absolute; z-index: 1; pointer-events: none; left: 26px; right: 20px; top: 20px; color: #fff; font: 400 clamp(32px, 6.4vw, 74px)/1 var(--kopletter); text-shadow: 0 3px 0 var(--accent), 0 0 20px rgba(28,44,88,.4); }
+[data-thema=ansichtkaart] .tekst { grid-area: tekst; margin: 0; padding: 4px 26px 18px 12px; border-right: 2px solid var(--lijn); font: 400 18px/1.62 var(--hand); }
+[data-thema=ansichtkaart] .kop { grid-area: kop; padding: 14px 12px 16px 24px; } [data-thema=ansichtkaart] .kop h2 { font-size: 27px; padding-bottom: 10px; border-bottom: 2px solid var(--lijn); } [data-thema=ansichtkaart] .waar { flex-direction: column-reverse; align-items: stretch; gap: 0; margin: 0; } [data-thema=ansichtkaart] .waar > * { border-bottom: 2px solid var(--lijn); padding: 9px 0; } [data-thema=ansichtkaart] .kop { display: flex; flex-direction: column-reverse; justify-content: flex-end; }
+[data-thema=ansichtkaart] .poststempel { grid-area: stempel; justify-self: end; margin: 4px 14px 0 0; display: grid; place-content: center; text-align: center; width: 104px; height: 104px; border-radius: 50%; border: 2.5px solid var(--ink); box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 6.5px var(--ink); transform: rotate(-13deg); opacity: .78; line-height: 1.15; } [data-thema=ansichtkaart] .poststempel b { font-size: 12.5px; max-width: 80px; overflow-wrap: anywhere; } [data-thema=ansichtkaart] .poststempel i { font-style: normal; font-size: 15px; }
+[data-thema=ansichtkaart] .fotos { grid-area: fotos; margin: 20px 0 0; } [data-thema=ansichtkaart] .reacties { grid-area: post; padding-inline: 12px; } [data-thema=ansichtkaart] .reacties li p { font-family: var(--hand); }
+[data-thema=ansichtkaart] .reistekst { color: var(--ink); } [data-thema=ansichtkaart] .reistekst strong { font-size: 30px; }
+@media (max-width: 700px) { [data-thema=ansichtkaart] .verhaal { padding: 10px; grid-template-columns: minmax(0, 1fr) auto; grid-template-areas: "voor voor" "kop stempel" "tekst tekst" "fotos fotos" "post post"; grid-template-rows: none; } [data-thema=ansichtkaart] .tekst { border: 0; padding: 4px 8px 12px; } [data-thema=ansichtkaart] .kop { padding: 0 14px 12px 8px; } [data-thema=ansichtkaart] .kop h2 { font-size: 23px; hyphens: auto; } [data-thema=ansichtkaart] .poststempel { width: 84px; height: 84px; margin: 0 4px 0 0; } [data-thema=ansichtkaart] .poststempel b { font-size: 10px; max-width: 62px; } [data-thema=ansichtkaart] .omslag > img { border-width: 8px; } [data-thema=ansichtkaart] .omslag:not(.leeg) .omslagtekst { left: 40px; right: 36px; bottom: 24px; } }
+
+/* ---- iPhone, per ontwerp ---- */
+@media (max-width: 600px) {
+  [data-thema=strak] .omslag { padding: 0; gap: 16px; } [data-thema=strak] .omslagtekst { padding: 8px 20px 0; } [data-thema=strak] .omslag > img { border-radius: 0; }
+  :is([data-thema=strak], [data-thema=wegwijzer]) .hoofdfoto { margin-inline: -20px; } :is([data-thema=strak], [data-thema=wegwijzer]) .hoofdfoto img { border-radius: 0; } :is([data-thema=strak], [data-thema=wegwijzer]) .hoofdfoto figcaption { padding-inline: 20px; }
+  [data-thema=wegwijzer] .omslag > img { height: 46svh; } [data-thema=wegwijzer] .omslagtekst { margin-top: -64px; padding: 20px 24px 14px; } [data-thema=wegwijzer] .wanneer { font-size: 18px; }
+  [data-thema=wegwijzer] .strook .hier { background: var(--geel); box-shadow: none; border-radius: 6px; font-weight: 800; }
+  [data-thema=plakboek] .plaatsen :is(a, button) { font-size: 20px; font-weight: 400; } [data-thema=plakboek] .strook .hier { color: var(--accent); }
+  [data-thema=plakboek] .fotos { padding-block: 10px 14px; gap: 16px; } [data-thema=plakboek] .foto:nth-child(n) { transform: rotate(-.8deg); } [data-thema=plakboek] .intro { font-size: 22px; }
+  [data-thema=panorama] .omslag > img { height: 78svh; } [data-thema=panorama] .hoofdfoto img { height: 62svh; } [data-thema=panorama] .omslagtekst { padding: 24vh 20px 18px; } [data-thema=panorama] .kop { padding: 18vh 20px 16px; } [data-thema=panorama] .balk { padding-inline: 20px; }
+  [data-thema=panorama] :is(.tekst, .reacties) { width: auto; margin-inline: 20px; } [data-thema=panorama] .tekst { font-size: 19px; } [data-thema=panorama] :is(.volgorde, .intro) { padding-inline: 20px; } [data-thema=panorama] .intro { padding-top: 14px; }
+  [data-thema=panorama] .fotos { margin: 26px 0 0; } [data-thema=panorama] .fotos figcaption { padding-left: 0; } [data-thema=panorama] .verhaal { margin-bottom: 72px; scroll-margin-top: 57px; } [data-thema=panorama] .inhoud { padding-top: 22px; } [data-thema=panorama] .reisfoto { height: 46svh; }
+  [data-thema=ansichtkaart] .inhoud { padding-inline: 10px; } [data-thema=ansichtkaart] .fotos { margin-inline: -10px; padding-inline: 10px; scroll-padding-inline: 10px; } [data-thema=ansichtkaart] .plaatsen { border-color: #74b9c4; }
+}
