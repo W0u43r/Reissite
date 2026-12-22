@@ -10,7 +10,7 @@ window.SITE = {
   // Voor reizen zonder eigen kleur
   kleur: 'geel',
   // Wie de knop voor meldingen ziet: 'beheer' (proef), 'iedereen' of 'uit'
-  meldingen: 'beheer',
+  meldingen: 'iedereen',
   // Leeg = op de eigen Mac draaien (server.py).
   // Online: het adres van je Google-script, eindigend op /exec
   api: 'https://script.google.com/macros/s/AKfycbxkmaFxcqsawAaYRnSImeccfVv5SJqsKxnuXygDrkQSapswRlJRrueEFHJ-GJV708A3wA/exec'

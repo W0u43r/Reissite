@@ -1,5 +1,5 @@
 // Zorgt dat de site en het beheer ook openen zonder internet. Eerst internet, anders de bewaarde kopie.
-const CACHE = 'reissite-9';
+const CACHE = 'reissite-10';
 const SCHIL = ['./', 'index.html', 'beheer.html', 'css/basis.css', 'css/themas.css', 'css/wegwijzers.css', 'css/strakgeel.css', 'css/donker.css', 'css/beheer.css', 'js/config.js', 'js/api.js', 'js/melding.js', 'js/site.js', 'js/beheer.js', 'icoon.svg', 'icoon.png', 'site.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SCHIL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('reissite-') && n !== CACHE).map(n => caches.delete(n)))).then(() => self.clients.claim())));
