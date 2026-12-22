@@ -103,6 +103,7 @@
       <div class="twee"><label>Plaats<input name="plaats" maxlength="80" autocapitalize="words" value="${esc(werk.plaats)}"></label>
       <div class="veld"><label for="plek">Punt op de route</label><div class="plek"><input id="plek" name="plek" autocomplete="off" autocorrect="off" placeholder="62.101, 7.206" value="${werk.lat == null ? '' : esc(`${werk.lat}, ${werk.lon}`)}"><button type="button" class="knop licht" data-doe="hier">Ik ben hier</button></div><small>Mag leeg blijven. Je kunt ook coördinaten uit Google Maps plakken.</small></div></div>
       <label>Zichtbaar vanaf<input type="date" name="zichtbaarVanaf" value="${esc(werk.zichtbaarVanaf || '')}"><small>Leeg betekent meteen. Kies een latere dag als je niet wilt laten weten waar je nu bent.</small></label>
+      ${data.meldSleutel ? `<label class="vink"><input type="checkbox" name="melden"${werk.melden ?? (werk.melding !== 'verstuurd' && !(openbaar && !werk.melding)) ? ' checked' : ''}><span>Stuur een melding naar je lezers<small>${werk.melding === 'verstuurd' ? 'Voor dit verhaal is al een melding verstuurd.' : 'Alleen bij publiceren. Bij een latere dag gaat de melding die ochtend uit.'}</small></span></label>` : ''}
       ${bestaand || eigen ? `<div><button type="button" class="weg" data-doe="weg-verhaal">${bestaand ? 'Verwijder verhaal' : 'Gooi concept weg'}</button>${bestaand && eigen ? ' <button type="button" class="weg" data-doe="herstel">Vergeet mijn wijzigingen</button>' : ''}</div>` : ''}</form>
       <div class="onder"><div><p role="status">${eigen ? 'Niet verstuurde wijzigingen teruggevonden op dit apparaat.' : ''}</p><button class="knop licht" data-doe="concept">${openbaar ? 'Maak concept' : 'Bewaar concept'}</button><button class="knop" data-doe="publiceer">${openbaar ? 'Werk bij' : 'Publiceer'}</button></div></div>`);
     tekenFotos();
@@ -129,6 +130,7 @@
   function leesFormulier() {
     const f = app.querySelector('form');
     for (const n of ['titel', 'reisId', 'datum', 'tekst', 'plaats', 'zichtbaarVanaf']) werk[n] = f[n].value;
+    if (f.melden) werk.melden = f.melden.checked;
     const p = leesPlek(f.plek.value); werk.lat = p ? p[0] : null; werk.lon = p ? p[1] : null;
     return !f.plek.value.trim() || !!p;
   }
@@ -187,8 +189,14 @@
       status('Verhaal versturen…');
       const a = await API.roep('bewaarVerhaal', { ...v, status: nieuweStatus });
       await lokaal.weg(v.id).catch(() => {});
+      let gemeld = '';
+      if (a.verhaal.melding === 'wacht' && !(a.verhaal.zichtbaarVanaf > vandaag())) {
+        status('Melding versturen…');
+        // Het verhaal staat er al; lukt dit niet, dan gaat de melding de volgende ochtend alsnog uit
+        try { const { aantal } = await API.roep('meld'); a.verhaal.melding = 'verstuurd'; gemeld = aantal ? `, ${aantal} ${aantal === 1 ? 'melding' : 'meldingen'} verstuurd` : ', nog niemand krijgt meldingen'; } catch { gemeld = ', melding volgt later'; }
+      }
       vervang('verhalen', a.verhaal); werk = null;
-      meld(nieuweStatus === 'concept' ? 'Concept bewaard' : a.verhaal.zichtbaarVanaf > vandaag() ? `Klaar, zichtbaar vanaf ${datum(a.verhaal.zichtbaarVanaf)}` : 'Gepubliceerd');
+      meld(nieuweStatus === 'concept' ? 'Concept bewaard' : a.verhaal.zichtbaarVanaf > vandaag() ? `Klaar, zichtbaar vanaf ${datum(a.verhaal.zichtbaarVanaf)}` : 'Gepubliceerd' + gemeld);
       location.hash = '#/verhalen';
     } catch (x) {
       if (x.code === 'login') { werk = null; toonLogin('Log opnieuw in. Je verhaal is op dit apparaat bewaard.'); return; }

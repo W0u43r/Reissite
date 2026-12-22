@@ -43,6 +43,7 @@
 
   window.API = {
     demo, roep, ApiFout,
+    token: () => localStorage.getItem(SLEUTEL) || '',
     ingelogd: () => demo || !!localStorage.getItem(SLEUTEL),
     async login(wachtwoord) {
       const a = await roep('login', { wachtwoord });

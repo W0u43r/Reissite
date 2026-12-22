@@ -54,11 +54,12 @@
     kleurPagina();
     document.title = SITE.naam;
     const reizen = [...data.reizen].sort((a, b) => (b.start || '').localeCompare(a.start || ''));
-    app.innerHTML = balk() + `<main class="reizen"><h1>${esc(SITE.naam)}</h1>` + (reizen.length ? `<div class="reislijst">${reizen.map((r, i) => {
+    app.innerHTML = balk() + `<main class="reizen"><h1>${esc(SITE.naam)}</h1><section class="meldingen" id="meldingen" aria-label="Meldingen" hidden></section>` + (reizen.length ? `<div class="reislijst">${reizen.map((r, i) => {
       const o = omslagVan(r), n = verhalenVan(r.id).length;
       return `<a class="reis" style="--geel:${kleurVan(r)}" href="#/reis/${encodeURIComponent(r.id)}">${o ? img(o, 1600, 'reisfoto', i > 1) : '<span class="reisfoto leeg"></span>'}
         <span class="reistekst"><strong>${esc(r.titel)}</strong><span>${esc(periode(r))}</span><span>${n} ${n === 1 ? 'verhaal' : 'verhalen'}</span></span></a>`;
     }).join('')}</div>` : `<p class="niets">Er staat nog geen reis op de site.${data.rol === 'beheer' ? ' <a href="beheer.html">Maak de eerste reis aan</a>.' : ''}</p>`) + '</main>';
+    MELDING.teken();
   }
 
   // Routekaart: de plaatsen op schaal, zonder kaartdienst van buiten
@@ -158,14 +159,14 @@
     if (v && el) el.outerHTML = reacties(v);
   };
 
-  app.addEventListener('click', e => {
+  app.addEventListener('click', async e => {
     const n = e.target.closest('[data-naar]');
     if (n) { e.preventDefault(); document.getElementById('v-' + n.dataset.naar)?.scrollIntoView({ behavior: rustig() ? 'auto' : 'smooth' }); return; }
     const f = e.target.closest('[data-foto]');
     if (f) { kijk(data.verhalen.find(v => v.id === f.closest('.verhaal').dataset.id).fotos, +f.dataset.foto); return; }
     const k = e.target.closest('[data-doe]');
     if (!k) return;
-    if (k.dataset.doe === 'uitloggen') { API.uitloggen(); data = null; toonLogin(); }
+    if (k.dataset.doe === 'uitloggen') { k.disabled = true; await MELDING.uit().catch(() => {}); API.uitloggen(); data = null; toonLogin(); }
     if (k.dataset.doe === 'kaart') {
       const aan = app.querySelector('.reispagina').classList.toggle('kaart-open');
       k.setAttribute('aria-expanded', aan);
@@ -232,6 +233,7 @@
       API.bewaarKopie(vers);
       const anders = JSON.stringify(vers) !== JSON.stringify(kopie);
       data = vers;
+      MELDING.start(vers);
       if (anders && !app.querySelector('form')) { const y = scrollY; teken(); if (kopie) scrollTo(0, y); }
     } catch (x) {
       if (x.code === 'login') { data = null; return toonLogin(x.message); }
@@ -246,6 +248,8 @@
     }
   }
 
+  // Tik op een melding terwijl de site al open is: verhalen verversen en naar de reis
+  navigator.serviceWorker?.addEventListener('message', async e => { if (!e.data?.naar || !API.ingelogd()) return; await laad(); location.href = e.data.naar; });
   addEventListener('hashchange', () => { teken(); scrollTo(0, 0); });
   if ('serviceWorker' in navigator && !API.demo) navigator.serviceWorker.register('sw.js').catch(() => {});
   API.ingelogd() ? laad() : toonLogin();
