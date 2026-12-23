@@ -124,7 +124,7 @@
   function hart(v, f) {
     if (!data.harten) return '';
     const k = v.id + (f ? '/' + f.id : ''), h = hartInhoud(k);
-    return `<button type="button" class="hart" data-hart="${esc(k)}" aria-pressed="${h.aan}" aria-label="${h.naam}">${HART}<span>${h.n || ''}</span></button>`;
+    return `<button type="button" class="hart" data-hart="${esc(k)}" aria-pressed="${h.aan}" aria-label="${h.naam}">${HART}${f ? '' : '<b>Hartje voor dit verhaal</b>'}<span>${h.n || ''}</span></button>`;
   }
   function hartTeken(k) {
     const h = hartInhoud(k);
@@ -166,7 +166,7 @@
   function reacties(v) {
     const rs = data.reacties.filter(r => r.verhaalId === v.id).sort((a, b) => a.tijd.localeCompare(b.tijd));
     return `<section class="reacties" aria-label="Reacties">
-      <div class="reactiekop"><h3>${rs.length ? `${rs.length} ${rs.length === 1 ? 'reactie' : 'reacties'}` : 'Nog geen reacties'}</h3>${hart(v)}</div>
+      <div class="reactiekop"><h3>${rs.length ? `${rs.length} ${rs.length === 1 ? 'reactie' : 'reacties'}` : 'Nog geen reacties'}</h3></div>
       <ul>${rs.map(r => `<li><strong>${esc(r.naam)}</strong> <time>${esc(datum(r.tijd, { day: 'numeric', month: 'long' }))}</time><p>${esc(r.tekst).replace(/\n/g, '<br>')}</p></li>`).join('')}</ul>
       ${open.has(v.id) ? `<form data-verhaal="${esc(v.id)}"><label>Je naam<input name="naam" maxlength="60" required autocomplete="given-name" autocapitalize="words" enterkeyhint="next" value="${esc(API.demo ? '' : localStorage.getItem('reissite-naam') || '')}"></label>
         <label>Je reactie<textarea name="tekst" rows="3" maxlength="2000" required></textarea></label><button class="knop">Plaats reactie</button><p class="fout" role="alert"></p></form>`
@@ -180,7 +180,7 @@
       <div class="kop"><span class="dag" aria-hidden="true"><b>${esc(datum(v.datum, { day: 'numeric' }))}</b>${esc(datum(v.datum, { month: 'long' }))}</span><p class="waar">${v.plaats ? `<span class="plaats">${esc(v.plaats)}</span>` : ''}<time datetime="${esc(v.datum)}">${esc(datum(v.datum, { weekday: 'long', day: 'numeric', month: 'long' }))}</time></p><h2>${esc(v.titel)}</h2>${v.status === 'concept' ? '<p class="concept">Concept, alleen jij ziet dit</p>' : ''}</div>
       ${een ? knop(een, 0, 'hoofdfoto', 1600).replace('<figure', `<figure data-plaats="${esc(v.plaats)}"`) : ''}
       <div class="poststempel" aria-hidden="true"><b>${esc(v.plaats)}</b><i>${esc(datum(v.datum, { day: 'numeric', month: 'numeric', year: '2-digit' }))}</i></div>
-      <div class="tekst">${alineas(v.tekst)}</div>
+      <div class="tekst">${alineas(v.tekst)}${hart(v)}</div>
       ${rest.length ? `<div class="fotos aantal-${Math.min(rest.length, 4)}">${rest.map((f, i) => knop(f, i + 1, 'foto', 1000)).join('')}</div>` : ''}
       ${reacties(v)}</article>`;
   }
