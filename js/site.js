@@ -24,19 +24,18 @@
   // Elke reis heeft een eigen kleur. Op de keuzepagina gaat ?kleur= voor.
   const kleurVan = r => [API.demo && vraag.get('kleur'), r?.kleur, SITE.kleur].filter(n => n && Object.hasOwn(SITE.kleuren, n)).map(n => SITE.kleuren[n])[0] || '#ffd60a';
   const themaKleur = document.querySelector('[name=theme-color]');
-  const donker = matchMedia('(prefers-color-scheme: dark)');
   let kleurNu;
-  donker.addEventListener('change', () => kleurPagina(kleurNu));
+  addEventListener('stand', () => kleurPagina(kleurNu));
   function kleurPagina(r) {
     kleurNu = r;
     document.documentElement.style.setProperty('--kleur', kleurVan(r));
-    if (SITE_THEMA === 'strak-vlak') themaKleur.content = r ? kleurVan(r) : donker.matches ? '#16181c' : '#ffffff';
+    if (SITE_THEMA === 'strak-vlak') themaKleur.content = r ? kleurVan(r) : STAND.donker() ? '#16181c' : '#ffffff';
   }
   const alineas = t => esc(t).split(/\n\s*\n/).map(a => `<p>${a.trim().replace(/\n/g, '<br>')}</p>`).join('');
 
   function balk(terug) {
     return `<header class="balk"><a class="merk" href="#/">${esc(SITE.naam)}</a>
-      <nav>${terug ? '<a href="#/">Alle reizen</a>' : ''}${data?.rol === 'beheer' ? '<a href="beheer.html">Beheer</a>' : ''}${API.demo ? '' : '<button class="kaal" data-doe="uitloggen">Uitloggen</button>'}</nav></header>`;
+      <nav>${terug ? '<a href="#/">Alle reizen</a>' : ''}${data?.rol === 'beheer' ? '<a href="beheer.html">Beheer</a>' : ''}${API.demo ? '' : '<button class="kaal" data-doe="uitloggen">Uitloggen</button>'}${STAND.knop()}</nav></header>`;
   }
 
   function toonLogin(fout = '') {
@@ -45,7 +44,7 @@
     app.innerHTML = `<main class="login"><form>
       <h1>${esc(SITE.naam)}</h1><p>Deze site is alleen voor familie en vrienden.</p>
       <label for="ww">Wachtwoord</label><input class="onzichtbaar" type="text" name="gebruiker" autocomplete="username" value="familie" readonly tabindex="-1" aria-hidden="true"><input id="ww" type="password" autocomplete="current-password" required>
-      <button class="knop">Naar de reizen</button><p class="fout" role="alert">${esc(fout)}</p></form></main>`;
+      <button class="knop">Naar de reizen</button><p class="fout" role="alert">${esc(fout)}</p></form></main><div class="standhoek">${STAND.knop()}</div>`;
     const f = app.querySelector('form');
     f.onsubmit = async e => {
       e.preventDefault();

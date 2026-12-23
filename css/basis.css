@@ -154,3 +154,9 @@ button:active, .reis:active, .plaatsen a:active { opacity: .65; }
 .trek:is(.sleept, .draait) { visibility: visible; } .trek.sleept { transition: none; }
 .trek svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; opacity: .55; } .trek:is(.genoeg, .draait) svg { opacity: 1; }
 .trek.draait svg { animation: draai .8s linear infinite; } @keyframes draai { to { rotate: 360deg; } }
+
+/* Knop voor licht en donker */
+.standknop { flex: none; display: inline-grid; place-items: center; width: 44px; height: 44px; margin: 0 -11px 0 -8px; padding: 0; border: 0; border-radius: 50%; background: none; color: inherit; cursor: pointer; }
+.standknop svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.standhoek { position: absolute; top: max(10px, env(safe-area-inset-top)); right: 24px; }
+@media (max-width: 360px) { .balk { gap: 8px; padding-inline: 16px; } .balk nav { gap: 9px; } .balk nav :is(a, .kaal) { font-size: 15px; } .balk .merk { font-size: 16px; } .standknop { width: 40px; margin-left: -6px; } }

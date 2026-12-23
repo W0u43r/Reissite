@@ -22,7 +22,7 @@
   function kader(tab, inhoud) {
     ruimOp();
     const t = [['verhalen', 'Verhalen'], ['reacties', 'Reacties'], ['reizen', 'Reizen']];
-    app.innerHTML = `<header class="balk"><a class="merk" href="#/verhalen">Beheer</a><nav><a href="index.html">Bekijk de site</a><button class="kaal" data-doe="uitloggen">Uitloggen</button></nav></header>
+    app.innerHTML = `<header class="balk"><a class="merk" href="#/verhalen">Beheer</a><nav><a href="index.html">Bekijk de site</a><button class="kaal" data-doe="uitloggen">Uitloggen</button>${STAND.knop()}</nav></header>
       <main class="beheer">${tab ? `<nav class="tabs" aria-label="Onderdelen">${t.map(([i, n]) => `<a href="#/${i}"${i === tab ? ' aria-current="page"' : ''}>${n}</a>`).join('')}</nav>` : ''}${inhoud}</main>`;
   }
 
