@@ -124,7 +124,7 @@
   function hart(v, f) {
     if (!data.harten) return '';
     const k = v.id + (f ? '/' + f.id : ''), h = hartInhoud(k);
-    return `<button type="button" class="hart" data-hart="${esc(k)}" aria-pressed="${h.aan}" aria-label="${h.naam}">${HART}${f ? '' : '<b>Hartje voor dit verhaal</b>'}<span>${h.n || ''}</span></button>`;
+    return `<button type="button" class="hart" data-hart="${esc(k)}" aria-pressed="${h.aan}" aria-label="${h.naam}">${HART}<span>${h.n || ''}</span></button>`;
   }
   function hartTeken(k) {
     const h = hartInhoud(k);
